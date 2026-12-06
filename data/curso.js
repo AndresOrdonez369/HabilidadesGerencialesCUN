@@ -74,9 +74,9 @@ window.CALENDARIO = {
       analogia: 'las dos hermanas y la naranja: se la pelean, la parten por la mitad, y resulta que una quería el jugo y la otra la cáscara.',
       entrega: 'Entrega ACA 2 · 32 %', entregaTipo: 'c' },
     { n: 8, fase: 'Cierre', corto: 'Cierre', titulo: 'Socialización y cierre',
-      idea: 'Una intervención se defiende con un hecho, una cifra y lo que harías distinto.', herramientas: 'Pitch a junta, mentefacto, plan de 90 días, revisión posterior a la acción', peso: '8 %',
+      idea: 'Una intervención se defiende con un hecho, una cifra y lo que harías distinto.', herramientas: 'Preguntas de la junta, mentefacto, plan de 90 días, revisión posterior a la acción', peso: '8 %',
       pregunta: '¿Qué intervención defenderías delante de tu junta directiva, y qué harías distinto la próxima vez?',
-      temas: 'Pitch ejecutivo de las intervenciones ante la junta de pares. Mentefacto del curso. Plan personal de 90 días. El quiz inicial otra vez para medir el avance.',
+      temas: 'Socialización de las intervenciones a partir de los pitch en video. Mentefacto del curso. Plan personal de 90 días. El quiz inicial otra vez para medir el avance.',
       analogia: 'la revisión posterior a la acción: qué esperábamos, qué pasó, por qué, y qué haremos distinto.',
       entrega: 'Auto y coevaluación · 8 %', entregaTipo: 'c' }
   ];
@@ -90,7 +90,7 @@ window.CALENDARIO = {
   const cortes = [
     ['I', 'Quiz-parcial: veinte situaciones de criterio gerencial (se presenta en C Digital)', 1, 2, '30 %', ''],
     ['II', 'ACA 1 · La radiografía: diagnóstico gerencial de mí y de mi equipo', 3, 5, '30 %', 'docs/aca1.html'],
-    ['III', 'ACA 2 · La intervención: plan, conversación real y pitch a junta', 6, 7, '32 %', 'docs/aca2.html'],
+    ['III', 'ACA 2 · La intervención: plan, conversación real y pitch en video', 6, 7, '32 %', 'docs/aca2.html'],
     ['III', 'Autoevaluación', 6, 7, '4 %', 'docs/auto-coevaluacion.html'],
     ['III', 'Coevaluación de la junta de pares', 6, 7, '4 %', 'docs/auto-coevaluacion.html']
   ];

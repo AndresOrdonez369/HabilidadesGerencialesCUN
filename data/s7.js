@@ -75,13 +75,13 @@ window.CLASE = {
     ['35 a 45', 'Ejemplo propio del docente: negociar el alcance con una entidad pública y sus tiempos.'],
     ['45 a 60', 'El gerente como mediador y cómo comunicar en una crisis.'],
     ['60 a 90', 'Taller en juntas de pares: la ficha de mi negociación y el juego de roles.'],
-    ['90 a 100', 'Dos negociaciones en plenaria. Entrega del ACA 2, pitch de la semana 8 y auto y coevaluación.'],
+    ['90 a 100', 'Dos negociaciones en plenaria. Entrega del ACA 2 con su pitch en video, y auto y coevaluación.'],
     ['100 a 105', 'Cierre y tarea.']
   ],
   tarea: [
     'Entrega el ACA 2 en C Digital antes del cierre de la semana 7: es el domingo. Revisa la lista de chequeo de la consigna.',
     'Ejecuta la primera acción de tu plan y guarda la evidencia: un acta, un correo, una cifra de antes y después.',
-    'Prepara tu pitch de cinco minutos para la junta: tensión, intervención, evidencia y qué harías distinto.',
+    'Graba tu pitch de cinco minutos (tensión, intervención, evidencia y qué harías distinto) y pon el enlace en la portada del ACA 2.',
     'Diligencia la autoevaluación y ten a la mano el instrumento de coevaluación de tu junta de pares.'
   ],
   lecturas: [
@@ -153,10 +153,10 @@ window.CLASE = {
       left: [{ ol: ['<b>Reconoce rápido:</b> «pasó esto».', '<b>Hechos:</b> lo que sabes y lo que aún no.', '<b>Acción:</b> qué se está haciendo y quién.', '<b>Próximo aviso:</b> a qué hora vuelves a informar.'], pasos: true }],
       right: [{ panel: [{ p: '«A las 9:10 se cayó el sistema de facturación. No sabemos aún la causa. Soporte está en eso con el proveedor. Les escribo de nuevo a las 11, haya o no novedad.»' }], h: 'Suena así', paso: true }],
       nota: 'Aquí va tu ejemplo propio: una falla en producción con usuarios activos y cómo se lo dijiste al equipo y al cliente sin sembrar pánico, incluida la parte donde tardaste en avisar. Cierra con la transferencia: una línea parada, un error en nómina, una queja pública.' },
-    { kind: 'idea', title: 'Entrega del ACA 2 y pitch de la semana 8',
-      lead: 'El ACA 2 cierra el domingo de la semana 7 en C Digital. Vale 32 %.',
-      full: [{ tabla: { head: ['Minuto', 'Tu pitch a la junta'], rows: [['0 a 1', 'La tensión: un hecho y por qué importa'], ['1 a 3', 'La intervención: qué elegiste y con qué criterio'], ['3 a 4', 'La evidencia: qué pasó con la primera acción'], ['4 a 5', 'Qué harías distinto y qué sigue']] }, pasos: true }, { clave: 'Tu junta de pares te coevalúa. Tú te autoevalúas. Juntas valen 8 %.', paso: true }],
-      nota: 'Muestra en el sitio la lista de chequeo del ACA 2 y los instrumentos de auto y coevaluación. Insiste en que cinco minutos son cinco: se corta con cronómetro.' },
+    { kind: 'idea', title: 'Entrega del ACA 2 y pitch en video',
+      lead: 'Cierra el domingo de la semana 7 en C Digital. El video va con la entrega.',
+      full: [{ tabla: { head: ['Minuto', 'Tu pitch en video'], rows: [['0 a 1', 'La tensión: un hecho y tu línea base'], ['1 a 2:30', 'La intervención: qué elegiste y con qué criterio'], ['2:30 a 4', 'La evidencia: qué pasó con la primera acción'], ['4 a 5', 'Qué harías distinto y qué sigue']] }, pasos: true }, { clave: 'Tu junta de pares te coevalúa. Tú te autoevalúas. Juntas valen 8 %.', paso: true }],
+      nota: 'Muestra en el sitio la lista de chequeo del ACA 2 y los instrumentos de auto y coevaluación. Insiste en que cinco minutos son cinco: una sola toma, sin edición, y el enlace debe abrir sin iniciar sesión.' },
     { kind: 'actividad', title: 'Taller: la ficha de mi negociación',
       lead: 'Junta de pares de tres personas · 30 minutos',
       left: [{ ol: ['Partes: quién decide, quién influye, a quién afecta.', 'Mi posición y mis intereses. Los suyos.', 'Mi MAAN y la suya.', 'Tres opciones, un criterio objetivo y mi primera frase.'], pasos: true }],
@@ -164,7 +164,7 @@ window.CLASE = {
       nota: 'Quince minutos para la ficha y quince para los roles. Pasa por las salas: el error típico es escribir como «interés» del otro lo que en realidad es su posición.' },
     { kind: 'cierre', title: 'Lo que te llevas hoy',
       left: [{ ol: ['Se negocian intereses, no posiciones. Se pregunta «¿para qué?».', 'A la mesa se llega con alternativa y con límite.', 'Entre dos de los tuyos, cuidas el proceso; el acuerdo es de ellos.'], pasos: true }],
-      right: [{ panel: [{ ul: ['Entrega el ACA 2 antes del domingo.', 'Ejecuta tu primera acción y guarda evidencia.', 'Prepara tu pitch de cinco minutos.'] }], h: 'Para la próxima', paso: true }, { pie: 'Semana 8: socialización, auto y coevaluación y cierre.', paso: true }],
+      right: [{ panel: [{ ul: ['Entrega el ACA 2 antes del domingo.', 'Ejecuta tu primera acción y guarda evidencia.', 'Graba tu pitch de cinco minutos.'] }], h: 'Para la próxima', paso: true }, { pie: 'Semana 8: socialización, auto y coevaluación y cierre.', paso: true }],
       nota: 'Cierra con una ronda rápida en el chat: ¿cuál es el interés de la otra parte en su negociación que hoy descubrieron que no conocían?' }
   ],
   quiz: [

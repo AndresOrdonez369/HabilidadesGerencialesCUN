@@ -1,10 +1,10 @@
 /* Semana 8 · Socialización y cierre */
 window.TEMARIOS = window.TEMARIOS || {};
 window.TEMARIOS[8] = {
-  titulo: 'El mapa de la última sesión', lead: 'Hoy no hay tema nuevo. Hoy se defiende, se revisa y se decide qué sigue.',
+  titulo: 'El mapa de la última sesión', lead: 'Hoy no hay tema nuevo. El pitch ya se entregó en video: hoy se discute, se revisa y se decide qué sigue.',
   nodos: [
-    ['pitch', 'Pitch a la junta', 'cinco minutos', 'practica', 'Cada quien presenta su intervención ante su junta de pares: la tensión, lo que hizo, la evidencia y lo que haría distinto.'],
-    ['junta', 'La junta pregunta', 'retroalimentar con criterio', 'codigo', 'Dos minutos de preguntas. Una retroalimentación SBI para reconocer y una para mejorar. Es también la base de la coevaluación.'],
+    ['pitch', 'El pitch, ya en video', 'un minuto de novedades', 'practica', 'El video se entregó con el ACA 2 y tu junta ya lo vio. Hoy solo cuentas qué pasó desde que lo grabaste y qué dice el indicador.'],
+    ['junta', 'La junta pregunta', 'retroalimentar con criterio', 'codigo', 'Tres minutos de preguntas sobre el video. Una retroalimentación SBI para reconocer y una para mejorar. Es también la base de la coevaluación.'],
     ['rpa', 'Revisión posterior', 'qué esperaba, qué pasó', 'patron', 'Cuatro preguntas sin culpables: qué esperábamos, qué pasó, por qué hubo diferencia y qué haremos distinto.'],
     ['mente', 'Mentefacto', 'el curso en una página', 'idea', 'Ubica «habilidades gerenciales»: a qué clase pertenece, de qué se diferencia, qué la caracteriza y qué tipos tiene.'],
     ['medir', 'Medir el avance', 'inventario y quiz otra vez', 'codigo', 'Repetimos el inventario y el quiz de la semana 1. La diferencia entre las dos fotos es lo que te llevas.'],
@@ -16,7 +16,7 @@ window.TEMARIOS[8] = {
 window.CLASE = {
   n: 8, titulo: 'Socialización y cierre',
   objetivos: [
-    'Sustentar tu intervención ante una junta de pares en cinco minutos, con evidencia.',
+    'Responder con evidencia las preguntas de tu junta de pares sobre la intervención que presentaste en video.',
     'Retroalimentar el trabajo de otros con hechos, conducta e impacto.',
     'Revisar tu propia intervención sin buscar culpables y sacar lo que harías distinto.',
     'Sintetizar el curso en un mentefacto y comprometer una conducta para los próximos 90 días.'
@@ -41,15 +41,15 @@ window.CLASE = {
     { mito: 'El curso terminó: ya tengo las habilidades.', real: 'Tienes el mapa y una primera práctica. La habilidad se instala repitiendo la conducta con alguien que te pida cuentas.' }
   ],
   taller: {
-    titulo: 'el pitch a la junta',
-    desc: 'En las juntas de pares, en salas simultáneas. Cada integrante presenta y los otros dos hacen de junta directiva. Después, dos o tres pitches en plenaria.',
+    titulo: 'la junta responde',
+    desc: 'En las juntas de pares, en salas simultáneas. Los videos del pitch ya se entregaron con el ACA 2: hoy no se repiten, se discuten. Los otros dos integrantes hacen de junta directiva. Después, dos o tres casos en plenaria.',
     pasos: [
-      'Cinco minutos de pitch, con reloj: la tensión, la intervención, la evidencia y lo que harías distinto.',
-      'Dos minutos de preguntas de la junta. Se pregunta por evidencia, no por intenciones.',
+      'Un minuto de novedades: qué pasó desde que grabaste el video y qué dice el indicador hoy.',
+      'Tres minutos de preguntas de la junta sobre el video. Se pregunta por evidencia, no por intenciones.',
       'Cada miembro de la junta da una retroalimentación SBI para reconocer y una para mejorar.',
       'Quien presentó anota una cosa que ajusta en su plan 30-60-90.'
     ],
-    entregable: 'Tu plan 30-60-90 ajustado, el mentefacto del curso y la retroalimentación escrita de tu junta.'
+    entregable: 'Un ajuste anotado en tu plan 30-60-90 y la retroalimentación escrita de tu junta. Nada de esto se califica: el ACA 2 ya está entregado.'
   },
   herramienta: {
     t: 'la revisión posterior a la acción',
@@ -62,16 +62,16 @@ window.CLASE = {
     ]
   },
   agenda: [
-    ['0 a 10', 'Bienvenida, reglas del pitch y de la junta.'],
-    ['10 a 50', 'Pitches en juntas de pares, en salas simultáneas.'],
-    ['50 a 65', 'Dos o tres pitches en plenaria y revisión posterior a la acción del curso.'],
-    ['65 a 80', 'Mentefacto del curso, construido entre todos.'],
+    ['0 a 10', 'Bienvenida y reglas de la junta.'],
+    ['10 a 45', 'Juntas de pares en salas simultáneas: novedades, preguntas y retroalimentación.'],
+    ['45 a 65', 'Dos o tres casos en plenaria y revisión posterior a la acción del curso.'],
+    ['65 a 80', 'Mentefacto del grupo, comparado con el que cada quien entregó.'],
     ['80 a 95', 'Inventario y quiz de la semana 1 otra vez. Plan personal de 90 días.'],
     ['95 a 105', 'Autoevaluación, coevaluación y cierre.']
   ],
   tarea: [
     'Responde la autoevaluación y la coevaluación en C Digital.',
-    'Sube tu mentefacto si no alcanzaste a terminarlo en clase.',
+    'Si alguien de tu junta no ha visto tu video, compártele el enlace de nuevo: lo necesita para la coevaluación.',
     'Agenda hoy la primera revisión de tu plan de 90 días con la persona que te va a pedir cuentas.',
     'Haz una revisión posterior a la acción con tu equipo antes de que termine el mes.'
   ],
@@ -84,22 +84,23 @@ window.CLASE = {
   slides: [
     { kind: 'portada', title: 'Socialización y cierre',
       full: [{ p: 'Habilidades Gerenciales · Especialización en Alta Gerencia · Semana 8 de 8' }],
-      nota: 'Mientras entran, pide que tengan a mano su pitch y el reloj. Hoy hablas poco: tu trabajo es cuidar los tiempos.' },
+      nota: 'Mientras entran, pide que tengan a mano el enlace de su video y su plan 30-60-90. Hoy hablas poco: tu trabajo es cuidar los tiempos.' },
     { kind: 'idea', title: 'Hoy ustedes son la junta directiva',
-      lead: 'No hay tema nuevo. Hoy se defiende, se revisa y se decide qué sigue.',
-      left: [{ ol: ['Pitch de cinco minutos ante tu junta de pares.', 'Revisión del curso sin culpables.', 'Mentefacto: el curso en una página.', 'Tu plan de 90 días, con testigo.'], pasos: true }],
+      lead: 'No hay tema nuevo. El pitch ya está en video: hoy se discute y se decide qué sigue.',
+      left: [{ ol: ['Tu junta pregunta sobre el pitch que ya vio.', 'Revisión del curso sin culpables.', 'Mentefacto: el curso en una página.', 'Tu plan de 90 días, con testigo.'], pasos: true }],
       right: [{ panel: [{ p: 'Una junta no aplaude ni destruye.' }, { p: '<b>Pregunta por la evidencia.</b>' }], h: 'La regla de hoy', paso: true }],
-      nota: 'Deja clara la agenda y los tiempos. Recuerda que la coevaluación se basa en lo que vean hoy y en las dos asesorías de la junta.' },
-    { kind: 'codigo', title: 'El pitch: cuatro movimientos en cinco minutos',
+      nota: 'Deja clara la agenda y los tiempos. Recuerda que la coevaluación se basa en el video, en lo que vean hoy y en las dos reuniones de la junta.' },
+    { kind: 'codigo', title: 'Tu pitch en video, en cuatro movimientos',
+      lead: 'Antes de recibir preguntas, míralo como lo vio tu junta.',
       left: [{ fig: 'pitch' }],
-      right: [{ ul: ['Abre con el hallazgo, no con la teoría.', 'Un número antes y un número después.', 'Di lo que no funcionó: da credibilidad.'], pasos: true }, { clave: 'Si se acaba el tiempo, se acaba el pitch.', paso: true }],
+      right: [{ ul: ['Abre con el hallazgo, no con la teoría.', 'Un número antes y un número después.', 'Di lo que no funcionó: da credibilidad.'], pasos: true }, { clave: '¿En cuál de los cuatro gastaste más tiempo?', paso: true }],
       izq: 60,
-      nota: 'Recorre los cuatro pasos de la figura en un minuto. El error típico es gastar tres minutos en contexto: avisa que cortarás a los cinco.' },
-    { kind: 'actividad', title: 'Taller: el pitch a la junta',
-      lead: 'Juntas de pares en salas simultáneas · 40 minutos',
-      left: [{ ol: ['Cinco minutos de pitch, con reloj.', 'Dos minutos de preguntas de la junta.', 'Cada par: un SBI para reconocer y uno para mejorar.', 'Quien presentó anota un ajuste a su plan.'], pasos: true }],
+      nota: 'Recorre los cuatro pasos de la figura en un minuto. El error típico es gastar tres minutos en contexto: pide que cada quien ubique dónde se le fue el tiempo en su video.' },
+    { kind: 'actividad', title: 'Taller: la junta responde',
+      lead: 'Juntas de pares en salas simultáneas · 35 minutos',
+      left: [{ ol: ['Un minuto: qué pasó desde que grabaste.', 'Tres minutos de preguntas sobre el video.', 'Cada par: un SBI para reconocer y uno para mejorar.', 'Quien presentó anota un ajuste a su plan.'], pasos: true }],
       right: [{ panel: [{ p: '«Me gustó mucho» no ayuda.' }, { p: '«Cuando mostraste la línea base, entendí el problema en diez segundos» sí.' }], h: 'Retroalimenta con SBI', paso: true }],
-      nota: 'Trece minutos por persona. Pasa por las salas solo a medir el tiempo. Al volver, pide voluntarios o elige dos o tres pitches distintos entre sí para la plenaria.' },
+      nota: 'Diez minutos por persona. Nadie repite el pitch: si alguien de la junta no vio un video, lo ven ahí mismo y se acorta la ronda. Pasa por las salas solo a medir el tiempo. Al volver, pide voluntarios o elige dos o tres casos distintos entre sí para la plenaria.' },
     { kind: 'analogia', title: 'Mirar la repetición, sin culpables',
       lead: 'La revisión posterior a la acción: cuatro preguntas, quince minutos.',
       left: [{ fig: 'rpa' }],
@@ -115,11 +116,11 @@ window.CLASE = {
     { kind: 'reto', title: 'El indicador no se movió. ¿Y ahora?',
       left: [{ p: 'Tu línea base eran 6 entregas tardías al mes. Tras la primera semana de intervención, el ritmo sigue igual.' }, { check: { q: '¿Qué le dices a la junta?', opts: ['Que la intervención funcionó, porque el ambiente mejoró.', 'Nada: omites el indicador y hablas del plan.', 'Que no se ha movido, qué esperabas a esta altura, y qué señal temprana vas a mirar la próxima semana.', 'Que el problema era otro y cambias de tensión.'], ok: 2, why: 'Una semana es poco. La junta confía en quien mide, dice lo que ve y sabe qué mirar después. Maquillar u omitir el dato destruye la credibilidad del resto del pitch.' } }],
       right: [{ panel: [{ p: 'La honestidad con el dato puntúa más que un resultado bonito.' }], h: 'Está en la rúbrica', paso: true }],
-      nota: 'Úsala justo antes de las plenarias si notas pitches triunfalistas. Refuerza que la rúbrica del ACA 2 premia la lectura honesta del indicador.' },
+      nota: 'Úsala justo antes de las plenarias si viste videos triunfalistas. Refuerza que la rúbrica del ACA 2 premia la lectura honesta del indicador.' },
     { kind: 'idea', title: 'Mentefacto: el curso en una página',
-      lead: 'Lo armamos entre todos. Cada quien lo aterriza después con su caso.',
+      lead: 'Ya entregaste el tuyo. Armamos el del grupo y lo comparas.',
       full: [{ tabla: { head: ['Parte', 'Pregunta', 'En nuestro caso'], rows: [['Supraordinada', '¿A qué clase mayor pertenece?', 'Competencias directivas'], ['Exclusiones', '¿Qué no es?', 'Conocimiento técnico · rasgos de personalidad'], ['Isoordinadas', '¿Qué la caracteriza?', 'Conductas observables, entrenables, que logran resultados a través de otros'], ['Infraordinadas', '¿Qué clases tiene?', 'Personales · interpersonales · grupales']] }, pasos: true }],
-      nota: 'Construye la tabla preguntando, fila por fila, antes de revelar. Pide un ejemplo del curso para cada clase de la última fila. Quien no alcance lo termina en casa y lo sube.' },
+      nota: 'Construye la tabla preguntando, fila por fila, antes de revelar. Pide un ejemplo del curso para cada clase de la última fila. Cada quien compara con el que entregó en el ACA 2: no se vuelve a subir.' },
     { kind: 'demo', title: 'El inventario, ocho semanas después',
       lead: 'Los mismos cinco ejes de la semana 1. Compara con lo que anotaste ese día.',
       left: [{ fig: 'inventario8' }],
