@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Atkinson+Hyperlegible+Next:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<title>Habilidades Gerenciales · Alta Gerencia · CUN</title>
+<meta name="description" content="Curso de Habilidades Gerenciales de la Especialización en Alta Gerencia: 8 semanas de slides interactivas, talleres sobre tu propio equipo, quices y dos ACA aplicados.">
+</head>
+<body data-page="hub">
+<header class="mast" id="mast"></header>
+<div id="rail"></div>
+<main class="wrap">
+  <section id="semana" aria-live="polite"></section>
+
+  <h2 id="jugadas">Los 8 encuentros del curso</h2>
+  <p>Cada semana responde una sola pregunta, con una analogía que la hace fácil de recordar y una herramienta para usar el lunes. Todo se trabaja sobre un equipo real que tú eliges en la semana 1.</p>
+  <ol class="plays" id="plays"></ol>
+
+  <h2 id="evaluacion">Cómo se evalúa</h2>
+  <p>Tres cortes. Los quices de cada clase no dan nota; el quiz-parcial, los dos ACA y la auto y coevaluación sí.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Corte</th><th>Qué se evalúa</th><th>Semanas</th><th>Abre</th><th>Cierra</th><th>Reporte de notas</th><th>Peso</th></tr></thead>
+    <tbody id="cortes"></tbody>
+  </table></div>
+
+  <h2 id="documentos">Documentos</h2>
+  <ul class="docs">
+    <li><a href="plan.html"><b>Plan del curso</b><span>Las 8 semanas, la estrategia para enseñar y cómo se conecta con el syllabus.</span></a></li>
+    <li><a href="docs/aca1.html"><b>Consigna ACA 1 · La radiografía</b><span>Diagnóstico gerencial de ti y de tu equipo. Cierra el <span data-f="fin:5:num"></span>.</span></a></li>
+    <li><a href="docs/aca2.html"><b>Consigna ACA 2 · La intervención</b><span>Plan, conversación real y pitch a junta. Cierra el <span data-f="fin:7:num"></span>.</span></a></li>
+    <li><a href="docs/auto-coevaluacion.html"><b>Autoevaluación y coevaluación</b><span>Los dos instrumentos del 8 % final.</span></a></li>
+    <li><a href="quiz.html?s=diag"><b>Quiz de conceptos previos</b><span>10 situaciones para la semana 1, versión interactiva. Se repite en la semana 8.</span></a></li>
+    <li><a href="docs/banco-preguntas.html"><b>Banco de preguntas de clase</b><span>Los quices de las 8 clases con respuesta y explicación, para repasar.</span></a></li>
+    <li><a href="docs/plantillas.html"><b>Plantillas</b><span>Ficha de caso, mini 360, RAE, preparación de conversación difícil y plan 30-60-90.</span></a></li>
+  </ul>
+
+  <h3 id="pdf" style="margin:2rem 0 .8rem">Descargas en PDF para C Digital</h3>
+  <ul class="docs pdfs">
+    <li><a href="entregables/ACA1-La-radiografia.pdf" download><b>ACA 1 · PDF</b><span>Consigna, lista de chequeo y rúbrica.</span></a></li>
+    <li><a href="entregables/ACA2-La-intervencion.pdf" download><b>ACA 2 · PDF</b><span>Consigna, lista de chequeo y rúbrica.</span></a></li>
+    <li><a href="entregables/Auto-y-coevaluacion.pdf" download><b>Auto y coevaluación · PDF</b><span>Los dos instrumentos.</span></a></li>
+    <li><a href="entregables/Plantillas.pdf" download><b>Plantillas · PDF</b><span>Los cinco formatos de trabajo.</span></a></li>
+    <li><a href="entregables/Plan-del-curso.pdf" download><b>Plan del curso · PDF</b><span>Semanas, estrategia, evaluación y bibliografía.</span></a></li>
+  </ul>
+</main>
+<div id="foot"></div>
+<script src="data/curso.js"></script>
+<script src="assets/fig.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  /* la tabla de cortes se calcula desde data/curso.js: cambia la fecha de inicio allá y todo se mueve */
+  (function () { const C = window.CURSO; document.getElementById('cortes').innerHTML = C.cortes.map(c => `<tr><td>${c[0]}</td><td>${c[5] ? `<a href="${c[5]}">${c[1].split(':')[0]}</a>${c[1].includes(':') ? ':' + c[1].split(':').slice(1).join(':') : ''}` : c[1]}</td><td>${c[2]} a ${c[3]}</td><td>${C.fecha(c[2], 'ini', 'num')}</td><td>${C.fecha(c[3], 'fin', 'num')}</td><td>${C.fecha(c[3], 'reporte', 'num')}</td><td class="pct">${c[4]}</td></tr>`).join(''); })();
+</script>
+</body>
+</html>

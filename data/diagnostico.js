@@ -1,0 +1,36 @@
+/* Quiz de conceptos previos · Semana 1 (se repite en la semana 8) · 10 situaciones, opción múltiple A-D, sin nota. */
+window.DIAGNOSTICO = {
+  titulo: 'Quiz de conceptos previos',
+  quiz: [
+    { tema: 'Dirigir', usa: 'Semana 1', q: 'Te acaban de ascender a jefe del área donde eras el mejor analista. ¿Qué es lo primero que cambia en tu trabajo?',
+      opts: ['Nada esencial: haces lo mismo, con más responsabilidad.', 'Tu resultado deja de ser lo que haces tú y pasa a ser lo que logra el equipo.', 'Ahora te toca revisar el trabajo de todos antes de que salga.', 'Debes demostrar que sabes más que todos.'], ok: 1,
+      why: 'Dirigir es otro oficio. Seguir midiéndote por tu producción individual es la trampa más común del recién ascendido.' },
+    { tema: 'Autoconciencia', usa: 'Semana 1', q: '¿Cuál es la forma más confiable de saber cómo te percibe tu equipo?',
+      opts: ['Reflexionar a solas con honestidad.', 'Hacer un test de personalidad.', 'Fijarte en si te saludan con ánimo.', 'Preguntar con ejemplos concretos y escuchar sin defenderte.'], ok: 3,
+      why: 'Lo que otros ven y tú no (el área ciega) no se descubre pensando: se descubre preguntando.' },
+    { tema: 'Inteligencia emocional', usa: 'Semana 2', q: 'En un comité, un colega critica tu proyecto con dureza y sientes que te sube la rabia. ¿Qué respuesta muestra mejor inteligencia emocional?',
+      opts: ['Notar la rabia, respirar, y pedirle que precise qué dato lo preocupa.', 'Responderle en el mismo tono para no parecer débil.', 'Quedarte callado y cobrárselo después.', 'Fingir que no te afectó y cambiar de tema.'], ok: 0,
+      why: 'Inteligencia emocional no es no sentir: es notar lo que sientes y elegir la respuesta en lugar de que la emoción la elija por ti.' },
+    { tema: 'Retroalimentación', usa: 'Semana 2', q: '¿Cuál de estas frases es mejor retroalimentación?',
+      opts: ['«Tienes que ser más proactivo.»', '«Tu actitud no ayuda al equipo.»', '«El lunes entregaste el informe sin el anexo de costos y el comité tuvo que aplazar la decisión.»', '«En general vas bien, sigue así.»'], ok: 2,
+      why: 'Dice cuándo, qué conducta y qué efecto tuvo. Las otras son etiquetas: no le dicen a la persona qué hacer distinto.' },
+    { tema: 'Creatividad', usa: 'Semana 3', q: 'Tu equipo debe proponer ideas para reducir las quejas de clientes. ¿Cómo conviene conducir la reunión?',
+      opts: ['Evaluar cada idea apenas se propone para no perder tiempo.', 'Que proponga solo quien tiene más experiencia.', 'Elegir tú la solución y usar la reunión para comunicarla.', 'Primero generar muchas ideas sin juzgarlas y solo después evaluarlas con criterios.'], ok: 3,
+      why: 'Generar y juzgar son dos momentos distintos. Mezclarlos hace que solo sobrevivan las ideas seguras.' },
+    { tema: 'Decisión', usa: 'Semana 3', q: 'Llevan ocho meses y mucho dinero en un proyecto que ya no tiene sentido comercial. Alguien dice: «No podemos pararlo, con todo lo que hemos invertido». ¿Qué error de razonamiento es?',
+      opts: ['Costo hundido: lo ya gastado no debería decidir lo que conviene de aquí en adelante.', 'Exceso de prudencia.', 'Pensamiento de grupo.', 'Ninguno: es un argumento válido.'], ok: 0,
+      why: 'El dinero invertido no vuelve con ninguna de las dos decisiones. La pregunta útil es: sabiendo lo que sé hoy, ¿empezaría este proyecto?' },
+    { tema: 'Liderazgo', usa: 'Semana 4', q: 'Tienes una analista nueva, muy motivada y sin experiencia en la tarea, y un analista experto y autónomo. ¿Cómo los lideras?',
+      opts: ['A los dos igual, para ser justo.', 'A la nueva con instrucciones claras y seguimiento cercano; al experto le delegas y acuerdas resultados.', 'A la nueva la dejas sola para que aprenda; al experto lo supervisas más porque maneja lo crítico.', 'A los dos con máxima libertad: la gente motivada no necesita dirección.'], ok: 1,
+      why: 'No hay un estilo correcto: hay un estilo para esta persona en esta tarea. Tratar igual a quienes necesitan cosas distintas no es justicia.' },
+    { tema: 'Equipo', usa: 'Semana 5', q: 'En tus reuniones nadie discute: todos asienten y luego las decisiones no se cumplen. ¿Cuál es la causa más probable?',
+      opts: ['El equipo está muy alineado.', 'Falta un mejor formato de actas.', 'No hay confianza suficiente para discrepar en la sala, así que el desacuerdo sale después, por fuera.', 'Las decisiones son demasiado difíciles.'], ok: 2,
+      why: 'Sin confianza no hay conflicto de ideas, y sin ese conflicto nadie se compromete de verdad con lo decidido.' },
+    { tema: 'Conflicto', usa: 'Semana 6', q: 'Dos coordinadores de tu área llevan semanas sin hablarse y eso ya está frenando entregas. ¿Qué haces?',
+      opts: ['Esperar: los adultos resuelven sus diferencias solos.', 'Separarles las funciones para que no tengan que cruzarse.', 'Decirles en público que se comporten como profesionales.', 'Hablar con cada uno, entender qué necesita, y sentarlos juntos a acordar cómo van a trabajar.'], ok: 3,
+      why: 'El conflicto que no se conversa no desaparece: se cobra después. Evitarlo o reprimirlo lo deja intacto.' },
+    { tema: 'Negociación', usa: 'Semana 7', q: 'Vas a negociar el precio con un proveedor clave. ¿Qué te da más poder en la mesa?',
+      opts: ['Hablar primero y con firmeza.', 'Tener clara tu mejor alternativa si no hay acuerdo, y entender qué le interesa de verdad al proveedor.', 'No ceder en nada hasta el final.', 'Ocultar toda la información.'], ok: 1,
+      why: 'Quien sabe qué hará si no hay acuerdo negocia sin miedo, y quien entiende los intereses del otro encuentra opciones que el regateo no ve.' }
+  ]
+};
