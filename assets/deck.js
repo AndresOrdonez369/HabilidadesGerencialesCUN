@@ -37,12 +37,13 @@ window.DECK = async function (A) {
     S.splice(iCierre >= 0 ? iCierre : S.length, 0, { kind: 'mapa', title: 'El grafo de hoy, completo', lead: 'Elige un cable y explica con tus palabras por qué un tema necesita al otro.', full: [{ temario: true }],
       nota: 'Tres minutos. Señala un cable al azar y pide a alguien que lo explique. Si nadie puede, ese es el tema para repasar en el quiz. Es práctica de recuperación: recordar sin mirar fija lo aprendido.' });
   }
-  let k = Math.min(S.length - 1, Math.max(0, (+location.hash.slice(1) || 1) - 1)), stops = [], pasos = [], hechos = 0;
+  let k = Math.min(S.length - 1, Math.max(0, (+location.hash.slice(1) || 1) - 1)), stops = [], pasos = [], hechos = 0, dir = 0, salida = null;
 
   const P = b => (b.paso ? ' data-paso' : '');
   function blocks(list) { return (list || []).map(blk).join(''); }
   function blk(b) {
     if (typeof b === 'string') return `<p>${b}</p>`;
+    const extra = window.BLOQUES ? BLOQUES.render(b) : ''; if (extra) return extra;
     if (b.panel) return `<div class="panel ${b.tono || ''}"${P(b)}>${b.h ? `<h2>${b.h}</h2>` : ''}${blocks(b.panel)}</div>`;
     if (b.big) return `<p class="big"${P(b)}>${b.big}</p>`;
     if (b.p) return `<p${P(b)}>${b.p}</p>`;
@@ -76,18 +77,26 @@ window.DECK = async function (A) {
 
   function render() {
     stops.forEach(f => { try { f(); } catch (e) { /* figura ya detenida */ } }); stops = []; codes.length = 0;
-    const s = compat(S[k]), lado = s.left || s.right, top = s.top ? ' top' : '';
-    canvas.innerHTML = `<section class="slide k-${s.kind || 'idea'}"><header><h1>${s.title}</h1>${s.lead ? `<p class="lead">${s.lead}</p>` : ''}</header>${lado
+    const s = window.BLOQUES ? BLOQUES.transformar(compat(S[k])) : compat(S[k]), lado = s.left || s.right, top = s.top ? ' top' : '';
+    /* transición: la slide anterior se queda debajo y la nueva entra barriendo en la dirección del avance */
+    const vieja = canvas.querySelector('.slide:not(.sale)'), mover = dir && vieja && !canvas.classList.contains('sin-anim') && !document.body.classList.contains('flow');
+    clearTimeout(salida); canvas.querySelectorAll('.slide.sale').forEach(x => x.remove());
+    if (mover) { vieja.classList.add('sale', dir > 0 ? 'hacia-izq' : 'hacia-der'); vieja.setAttribute('aria-hidden', 'true'); vieja.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); }
+    else if (vieja) vieja.remove();
+    canvas.insertAdjacentHTML('beforeend', `<section class="slide k-${s.kind || 'idea'}${mover ? (dir > 0 ? ' entra desde-der' : ' entra desde-izq') : ''}"><header><h1>${s.title}</h1>${s.lead ? `<p class="lead">${s.lead}</p>` : ''}</header>${lado
       ? `<div class="cols" style="--izq:${s.izq || 44}"><div class="col${top}">${blocks(s.left)}</div><div class="col${top}">${blocks(s.right)}</div></div>`
-      : s.full ? `<div class="full${top}">${blocks(s.full)}</div>` : ''}</section>`;
-    canvas.querySelectorAll('.check').forEach((c, i) => wireCheck(c, findCheck(s, i)));
-    canvas.querySelectorAll('.check .q').forEach(q => { if (!q.textContent.trim()) q.remove(); });
-    canvas.querySelectorAll('[data-fig]').forEach(el => { const f = (window.DEMOS || {})[el.dataset.fig]; if (f) { const st = f(el); if (typeof st === 'function') stops.push(st); } else el.textContent = 'Figura no disponible: ' + el.dataset.fig; });
-    canvas.querySelectorAll('[data-ruta]').forEach(el => stops.push(window.FIG.ruta(el, { actual: +el.dataset.ruta })));
-    canvas.querySelectorAll('[data-temario]').forEach(el => stops.push(window.FIG.grafo(el, grafoDe(TEM))));
-    canvas.querySelectorAll('.col, .full').forEach(c => [...c.children].forEach((x, i) => x.style.setProperty('--i', i)));
-    canvas.querySelectorAll('.opts').forEach(c => [...c.children].forEach((x, i) => x.style.setProperty('--j', i)));
-    pasos = [...canvas.querySelectorAll('[data-paso]')]; hechos = 0;
+      : s.full ? `<div class="full${top}">${blocks(s.full)}</div>` : ''}${mover ? '<i class="filo"></i>' : ''}</section>`);
+    if (mover) salida = setTimeout(() => { canvas.querySelectorAll('.slide.sale').forEach(x => x.remove()); const nu = canvas.querySelector('.slide.entra'); if (nu) { nu.classList.remove('entra', 'desde-der', 'desde-izq'); const f = nu.querySelector(':scope > .filo'); if (f) f.remove(); } }, 760);
+    const sl0 = canvas.querySelector('.slide:not(.sale)'); dir = 0;
+    sl0.querySelectorAll('.check').forEach((c, i) => wireCheck(c, findCheck(s, i)));
+    sl0.querySelectorAll('.check .q').forEach(q => { if (!q.textContent.trim()) q.remove(); });
+    sl0.querySelectorAll('[data-fig]').forEach(el => { const f = (window.DEMOS || {})[el.dataset.fig]; if (f) { const st = f(el); if (typeof st === 'function') stops.push(st); } else el.textContent = 'Figura no disponible: ' + el.dataset.fig; });
+    sl0.querySelectorAll('[data-ruta]').forEach(el => stops.push(window.FIG.ruta(el, { actual: +el.dataset.ruta })));
+    sl0.querySelectorAll('[data-temario]').forEach(el => stops.push(window.FIG.grafo(el, grafoDe(TEM))));
+    sl0.querySelectorAll('.col, .full').forEach(c => [...c.children].forEach((x, i) => x.style.setProperty('--i', i)));
+    sl0.querySelectorAll('.opts').forEach(c => [...c.children].forEach((x, i) => x.style.setProperty('--j', i)));
+    if (window.BLOQUES) stops.push(BLOQUES.tras(canvas, s, { n, K, TEM }));
+    pasos = [...sl0.querySelectorAll('[data-paso]')]; hechos = 0;
     ajustar(); barra();
     history.replaceState(null, '', '#' + (k + 1));
     store.set('last', { s: n, k });
@@ -109,8 +118,9 @@ window.DECK = async function (A) {
   }
   function revelar(el) {
     el.classList.add('on');
+    if (window.BLOQUES) BLOQUES.alRevelar(el);
     /* en listas y mapas, lo ya visto se atenúa para que lo nuevo mande */
-    if (el.matches('li, .mr, tr, .jg')) [...el.parentElement.children].forEach(x => { if (x !== el && x.classList.contains('on')) x.classList.add('visto'); });
+    if (el.matches('li, .mr, tr, .jg, .vs-a, .vs-b, .ln-n, .cn, .es-m')) [...el.parentElement.children].forEach(x => { if (x !== el && x.classList.contains('on')) x.classList.add('visto'); });
     if (el.dataset.marca !== undefined) {
       const box = el.closest('.dcode'), m = JSON.parse(box.dataset.marcas)[+el.dataset.marca];
       box.classList.add('marcando');
@@ -121,7 +131,7 @@ window.DECK = async function (A) {
   function barra() {
     const s = S[k];
     $('#kind').textContent = KIND[s.kind || 'idea'];
-    const sl = canvas.firstElementChild; if (sl) $('#kind').style.setProperty('--k', getComputedStyle(sl).getPropertyValue('--k'));
+    const sl = canvas.querySelector('.slide:not(.sale)'); if (sl) $('#kind').style.setProperty('--k', getComputedStyle(sl).getPropertyValue('--k'));
     $('#ttl').textContent = `S${n} · ${K.titulo}`;
     $('#cnt').textContent = `${k + 1} / ${S.length}`;
     $('#prev').disabled = k === 0; $('#next').disabled = k === S.length - 1 && hechos >= pasos.length;
@@ -131,7 +141,7 @@ window.DECK = async function (A) {
   }
   /* si el contenido no cabe en el lienzo, encoge la letra del cuerpo por pasos */
   function ajustar() {
-    const sl = canvas.firstElementChild; sl.style.fontSize = '';
+    const sl = canvas.querySelector('.slide:not(.sale)'); sl.style.fontSize = '';
     if (document.body.classList.contains('flow')) return;
     /* primero se angosta el dibujo de las figuras (hasta 72 %); solo después baja la letra */
     const figs = [...sl.querySelectorAll('.figura > svg')];
@@ -142,7 +152,7 @@ window.DECK = async function (A) {
   }
   /* auditoría para pruebas: qué se sale del lienzo en la slide actual */
   function auditar() {
-    const sl = canvas.firstElementChild, b = sl.getBoundingClientRect(), z = b.width / W, out = [];
+    const sl = canvas.querySelector('.slide:not(.sale)'), b = sl.getBoundingClientRect(), z = b.width / W, out = [];
     sl.querySelectorAll('pre').forEach(p => { if (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2) out.push('código recortado ' + Math.round(parseFloat(getComputedStyle(p).fontSize)) + 'px'); });
     sl.querySelectorAll('header, .col > *, .full > *').forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > b.bottom - 20 * z || r.right > b.right - 20 * z) out.push('fuera: ' + (e.className || e.tagName)); });
     if (desborda(sl)) out.push('columna desbordada');
@@ -161,7 +171,7 @@ window.DECK = async function (A) {
   }
   function go(d) {
     if (d > 0 && hechos < pasos.length && !document.body.classList.contains('flow')) { revelar(pasos[hechos++]); barra(); return; }
-    const j = Math.min(S.length - 1, Math.max(0, k + d)); if (j !== k) { k = j; render(); }
+    const j = Math.min(S.length - 1, Math.max(0, k + d)); if (j !== k) { dir = j > k ? 1 : -1; k = j; render(); }
   }
 
   canvas.addEventListener('click', e => {

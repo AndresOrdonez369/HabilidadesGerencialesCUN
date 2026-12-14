@@ -31,3 +31,36 @@ window.DEMOS.zonas = HG.matriz({
   intro: 'Cuatro zonas según cuánto se exige y cuánto se puede decir. Toca una, y luego clasifica los tres casos.'
 });
 window.DEMOS.canales = HG.red({ inicial: 5 });
+
+/* Parada en pits: el mismo trabajo, uno por uno, todos sin ensayo o con roles ensayados */
+window.DEMOS.pits = function (el) {
+  const f = FIG.lienzo(el, 900, 400), C = FIG.C;
+  const filas = ['Gato delantero', 'Gato trasero', 'Rueda del. izq.', 'Rueda del. der.', 'Rueda tras. izq.', 'Rueda tras. der.'];
+  const E = [
+    { t: 20.0, k: 'bad', d: '<b>Uno por uno.</b> Cada quien espera a que el anterior termine. Nadie se estorba, pero el carro pierde veinte segundos.', s: [[[0, 2]], [[2, 4]], [[4, 8]], [[8, 12]], [[12, 16]], [[16, 20]]] },
+    { t: 9.1, k: 'bad', d: '<b>Todos a la vez, sin ensayo.</b> Son buenos y están juntos, pero se esperan y se cruzan: lo rojo es tiempo perdido mirando qué hace el otro.', s: [[[0, 1.4]], [[0, .6, 'w'], [.6, 2.2]], [[1.4, 2.2, 'w'], [2.2, 5.1]], [[2.2, 3.9, 'w'], [3.9, 6.8]], [[2.2, 4.5, 'w'], [4.5, 7.3]], [[2.2, 5.6, 'w'], [5.6, 9.1]]] },
+    { t: 2.0, k: 'ok', d: '<b>Roles ensayados.</b> Cada uno sabe su parte y su orden, y confía en que el otro hará la suya. Nadie mira al lado: dos segundos.', s: [[[0, .45]], [[0, .5]], [[.5, 1.85]], [[.5, 1.8]], [[.5, 1.9]], [[.5, 1.95]]] }];
+  const X0 = 210, XW = 640, MAX = 20, X = t => X0 + t / MAX * XW, Y = i => 44 + i * 46;
+  filas.forEach((t, i) => { f.texto(194, Y(i) + 15, t, { tam: 18, ancla: 'end', tono: 'soft' }); f.nodo('rect', { x: X0, y: Y(i), width: XW, height: 30, rx: 6, fill: 'rgba(255,255,255,.03)' }); });
+  [0, 5, 10, 15, 20].forEach(t => { f.linea(X(t), 36, X(t), 324, { color: 'rgba(255,255,255,.08)' }); f.texto(X(t), 342, t + ' s', { tam: 16, tono: 'grey' }); });
+  const capa = f.nodo('g', {}), cab = f.nodo('line', { y1: 30, y2: 326, stroke: C.amber, 'stroke-width': 3 }), reloj = f.texto(850, 378, '', { tam: 30, tono: 'amber', peso: 800, ancla: 'end' });
+  const di = FIG.dice(el);
+  let raf = 0;
+  function correr(i) {
+    cancelAnimationFrame(raf); while (capa.firstChild) capa.removeChild(capa.firstChild);
+    const e = E[i], barras = [];
+    e.s.forEach((segs, r) => segs.forEach(s => barras.push({ a: s[0], b: s[1], w: s[2] === 'w', el: f.nodo('rect', { x: X(s[0]), y: Y(r) + 3, width: 0, height: 24, rx: 5, fill: s[2] === 'w' ? 'rgba(224,112,106,.55)' : (i === 2 ? C.green : C.slate) }, capa) })));
+    di('Corre el cronómetro...');
+    const dur = 900 + e.t / MAX * 2200, t0 = performance.now();
+    const cuadro = now => {
+      const t = Math.min(1, (now - t0) / dur) * e.t;
+      barras.forEach(b => b.el.setAttribute('width', Math.max(0, X(Math.min(t, b.b)) - X(b.a)) * (t > b.a ? 1 : 0)));
+      cab.setAttribute('x1', X(t)); cab.setAttribute('x2', X(t)); reloj.pon(t.toFixed(1).replace('.', ',') + ' s');
+      if (t < e.t) raf = requestAnimationFrame(cuadro); else di(e.d, e.k);
+    };
+    raf = requestAnimationFrame(cuadro);
+  }
+  FIG.controles(el).opciones(['Uno por uno', 'Todos, sin ensayo', 'Roles ensayados'], correr);
+  correr(0);
+  return () => cancelAnimationFrame(raf);
+};

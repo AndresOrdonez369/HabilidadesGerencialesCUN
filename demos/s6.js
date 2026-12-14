@@ -35,3 +35,65 @@ window.DEMOS.apertura = HG.pasos({
     { t: 'Pedido', sub: 'concreto', d: 'Lo que necesitas de aquí en adelante, y lo construyen juntos. <b>«Necesito que acordemos cómo hacemos para empezar completos.»</b>' }],
   intro: 'Cuatro frases para abrir. Avanza con «Siguiente» y lee cada ejemplo en voz alta.'
 });
+
+/* La olla: con válvula la presión sale de a poco; sellada, sale toda junta */
+window.DEMOS.olla = function (el) {
+  const f = FIG.lienzo(el, 900, 400), C = FIG.C, timers = [];
+  let p = 10, valvula = true, tic = null, estallo = false;
+  const cuerpo = f.nodo('rect', { x: 250, y: 180, width: 320, height: 170, rx: 22, fill: '#252528', stroke: '#4d4d53', 'stroke-width': 3 });
+  f.nodo('rect', { x: 210, y: 210, width: 44, height: 18, rx: 9, fill: '#2b2b30', stroke: '#4d4d53', 'stroke-width': 2 });
+  f.nodo('rect', { x: 566, y: 210, width: 44, height: 18, rx: 9, fill: '#2b2b30', stroke: '#4d4d53', 'stroke-width': 2 });
+  const tapa = f.nodo('g', {});
+  f.nodo('rect', { x: 236, y: 160, width: 348, height: 24, rx: 12, fill: '#2f2f33', stroke: '#5a5a60', 'stroke-width': 3 }, tapa);
+  f.nodo('rect', { x: 380, y: 142, width: 60, height: 20, rx: 8, fill: '#2f2f33', stroke: '#5a5a60', 'stroke-width': 3 }, tapa);
+  const valv = f.nodo('rect', { x: 520, y: 132, width: 22, height: 30, rx: 5, fill: C.teal }, tapa);
+  tapa.style.transition = 'transform .5s cubic-bezier(.2,1.4,.4,1)'; tapa.style.transformBox = 'fill-box'; tapa.style.transformOrigin = 'center';
+  const tens = ['Plazo corrido', 'Crítica en el comité', 'Correo con copia', 'Turno cambiado', 'Promesa incumplida'];
+  const vapor = f.nodo('g', {});
+  /* manómetro */
+  f.texto(700, 44, 'Presión', { tam: 20, tono: 'soft' });
+  f.nodo('rect', { x: 680, y: 62, width: 40, height: 290, rx: 20, fill: '#1d1d20', stroke: '#3c3c41', 'stroke-width': 2 });
+  const nivel = f.nodo('rect', { x: 684, y: 66, width: 32, height: 282, rx: 16, fill: C.teal });
+  nivel.style.transformBox = 'fill-box'; nivel.style.transformOrigin = 'bottom'; nivel.style.transition = 'transform .25s ease, fill .3s';
+  const marca = f.linea(670, 62 + 290 * .55, 730, 62 + 290 * .55, { color: 'rgba(255,255,255,.35)', grosor: 2, puntos: true });
+  const estallido = f.texto(410, 386, '', { tam: 24, tono: 'rose', peso: 800 });
+  const di = FIG.dice(el);
+  function soplo(txt) {
+    const g = f.nodo('g', {}, vapor);
+    [0, 1, 2].forEach(k => f.nodo('circle', { cx: 531 + (k - 1) * 12, cy: 120 - k * 10, r: 10 + k * 3, fill: 'rgba(236,236,236,.35)' }, g));
+    const t = f.nodo('text', { x: 560, y: 96, 'font-size': 19, 'font-weight': 700, fill: C.teal }, g); t.textContent = txt;
+    g.style.transition = 'transform 1.4s ease-out, opacity 1.4s ease-out';
+    timers.push(setTimeout(() => { g.style.transform = 'translateY(-70px)'; g.style.opacity = 0; }, 30));
+    timers.push(setTimeout(() => g.remove(), 1500));
+  }
+  function evento() {
+    const g = f.nodo('g', {}, vapor), x = 280 + Math.random() * 220;
+    const t = f.nodo('text', { x, y: 300, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: '#c4c4c8' }, g); t.textContent = tens[Math.floor(Math.random() * tens.length)];
+    g.style.transition = 'transform 1.6s ease-out, opacity 1.6s ease-in';
+    timers.push(setTimeout(() => { g.style.transform = 'translateY(-70px)'; g.style.opacity = 0; }, 30));
+    timers.push(setTimeout(() => g.remove(), 1700));
+  }
+  function pinta() { nivel.style.transform = `scaleY(${Math.min(1, p / 100)})`; nivel.setAttribute('fill', p > 80 ? C.rose : p > 55 ? C.amber : C.teal); }
+  function paso() {
+    if (estallo) return;
+    p += 2.2 + Math.random() * 1.6; if (Math.random() < .3) evento();
+    if (valvula && p > 55) { p -= 30; soplo('conversación a tiempo'); }
+    if (!valvula && p >= 100) {
+      estallo = true; p = 100; tapa.style.transform = 'translate(-150px, -110px) rotate(-18deg)';
+      cuerpo.setAttribute('stroke', C.rose); estallido.pon('Renuncia · grito · queja formal');
+      di('<b>Tapa sellada.</b> Nadie dijo nada y todo parecía en calma. La presión no desapareció: salió toda junta, y en el peor momento.', 'bad');
+    }
+    pinta();
+  }
+  function inicia(i) {
+    valvula = i === 0; estallo = false; p = 10; clearInterval(tic); timers.forEach(clearTimeout); timers.length = 0;
+    while (vapor.firstChild) vapor.removeChild(vapor.firstChild);
+    tapa.style.transform = 'none'; cuerpo.setAttribute('stroke', '#4d4d53'); estallido.pon(''); valv.setAttribute('fill', valvula ? C.teal : '#5a5a60');
+    di(valvula ? '<b>Con válvula.</b> Las tensiones llegan igual, pero cada vez que la presión sube alguien la nombra a tiempo y baja. Es incómodo, y la olla sigue entera.' : 'Tapa sellada: «aquí todos nos llevamos bien». Mira la presión...', valvula ? 'ok' : '');
+    pinta(); tic = setInterval(paso, 380);
+  }
+  const ctl = FIG.controles(el);
+  ctl.opciones(['Con válvula', 'Tapa sellada'], inicia);
+  inicia(0);
+  return () => { clearInterval(tic); timers.forEach(clearTimeout); };
+};

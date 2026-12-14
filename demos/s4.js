@@ -30,3 +30,34 @@ window.DEMOS.grow = HG.pasos({
     { t: 'Voluntad', sub: '¿qué harás?', d: '«¿Qué vas a hacer, cuándo, y qué podría impedirlo?» Sin fecha y primer paso, fue solo una charla agradable.' }],
   intro: 'Cuatro pasos, cuatro tipos de pregunta. Avanza con «Siguiente» o toca un paso.'
 });
+
+/* Ajedrecista o jardinero: mover cada pieza contra cuidar las condiciones */
+window.DEMOS.jardinero = function (el) {
+  const f = FIG.lienzo(el, 900, 400), C = FIG.C;
+  let modo = 0, tic = null, k = 0, entregas = 0;
+  const cond = [true, false, false];
+  const tu = f.caja(30, 150, 170, 90, 'Tú', { tam: 30 });
+  const P = [...Array(8)].map((_, i) => [290 + (i % 4) * 150, 70 + Math.floor(i / 4) * 160]);
+  const cables = P.map(p => f.flecha(tu, [p[0], p[1] + 45], { puntos: true }));
+  const gente = P.map(p => { const c = f.caja(p[0], p[1], 130, 92, '', { tam: 20 }); const bg = f.nodo('rect', { x: p[0] + 14, y: p[1] + 64, width: 102, height: 10, rx: 5, fill: '#2b2b30' }); const bar = f.nodo('rect', { x: p[0] + 14, y: p[1] + 64, width: 102, height: 10, rx: 5, fill: C.teal }); bar.style.transformBox = 'fill-box'; bar.style.transformOrigin = 'left'; bar.style.transition = 'transform .5s ease'; bar.style.transform = 'scaleX(0)'; return { c, bar, v: 0 }; });
+  const tx = f.texto(115, 300, '0', { tam: 54, tono: 'amber', peso: 800 }), t2 = f.texto(115, 342, 'entregas', { tam: 19, tono: 'soft' });
+  const di = FIG.dice(el), ctl = FIG.controles(el);
+  function avanza(g, d) { g.v += d; if (g.v >= 1) { g.v = 0; entregas++; tx.pon(entregas); } g.bar.style.transform = `scaleX(${g.v})`; }
+  function paso() {
+    if (modo === 0) {
+      gente.forEach((g, i) => g.c.tono(i === k ? 'on' : 'off').rotulo(i === k ? 'tu jugada' : 'espera'));
+      cables.forEach((c, i) => c.tono(i === k ? 'on' : 'off'));
+      avanza(gente[k], .34); k = (k + 1) % gente.length;
+    } else {
+      const n = cond.filter(Boolean).length, d = [.03, .07, .11, .16][n];
+      gente.forEach(g => { g.c.tono(n ? 'ok' : 'base').rotulo('trabaja'); avanza(g, d * (.7 + Math.random() * .6)); });
+      cables.forEach(c => c.tono('off'));
+      di(n === 3 ? '<b>Jardinero.</b> Todos avanzan a la vez y las entregas se multiplican. Tú no mueves piezas: cuidas la tierra.' : n ? `<b>Jardinero.</b> Con ${n === 1 ? 'una condición' : 'dos condiciones'} cuidadas el equipo avanza solo. Activa las que faltan y mira la diferencia.` : '<b>Sin condiciones.</b> Nadie espera tu jugada, pero sin un para qué ni recursos cada uno crece hacia un lado.', n ? 'ok' : 'bad');
+    }
+  }
+  function pinta(i) { modo = i; entregas = 0; tx.pon(0); gente.forEach(g => { g.v = 0; g.bar.style.transform = 'scaleX(0)'; }); clearInterval(tic); tic = setInterval(paso, 650); if (i === 0) di('<b>Ajedrecista.</b> Cada pieza espera tu jugada. Avanzan de a una, y si te ausentas una tarde, se detiene todo.', 'bad'); paso(); }
+  ctl.opciones(['Ajedrecista', 'Jardinero'], pinta);
+  ['Un para qué claro', 'Recursos a tiempo', 'Quitar lo que estorba'].forEach((t, i) => ctl.casilla(t, v => { cond[i] = v; }, cond[i]));
+  pinta(0);
+  return () => clearInterval(tic);
+};

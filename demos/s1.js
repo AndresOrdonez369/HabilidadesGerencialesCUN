@@ -42,3 +42,34 @@ window.DEMOS.inventario = HG.radar({
   consejo: ['Semanas 1 y 2: autoconciencia e inteligencia emocional. El mini 360 del ACA 1 es para ti.', 'Semana 3: métodos para abrir opciones antes de juzgarlas.', 'Semana 4: liderazgo situacional y delegación.', 'Semana 5: confianza, seguridad psicológica y acuerdos.', 'Semanas 6 y 7: conversaciones difíciles y negociación. Es el centro del ACA 2.'],
   intro: 'Mueve cada deslizador de 1 (rara vez lo hago bien) a 5 (casi siempre). Anota tu eje más bajo.'
 });
+
+/* La orquesta: cuando el director baja a tocar, el conjunto pierde el tiempo */
+window.DEMOS.orquesta = function (el) {
+  const f = FIG.lienzo(el, 900, 400), C = FIG.C, timers = [];
+  let modo = 0, beat = null;
+  const M = [...Array(9)].map((_, i) => { const a = Math.PI * (.12 + .76 * i / 8); return [450 - Math.cos(a) * 340, 318 - Math.sin(a) * 236]; });
+  const lin = M.map(p => f.linea(450, 300, p[0], p[1], { color: 'rgba(226,165,74,.32)', grosor: 2 }));
+  lin.forEach(l => { l.style.transition = 'opacity .5s'; });
+  f.nodo('rect', { x: 392, y: 300, width: 116, height: 64, rx: 12, fill: '#1d1d20', stroke: '#4d4d53', 'stroke-width': 2 });
+  f.texto(450, 384, 'podio', { tam: 18, tono: 'grey' });
+  const mus = M.map(p => { const c = f.nodo('circle', { cx: p[0], cy: p[1], r: 22, fill: '#252528', stroke: C.slate, 'stroke-width': 3 }); c.style.transition = 'r .16s ease-out, fill .25s'; return c; });
+  const dir = f.nodo('circle', { cx: 450, cy: 300, r: 27, fill: C.amber, stroke: '#f3c983', 'stroke-width': 3 });
+  dir.style.transition = 'transform .9s cubic-bezier(.16,1,.3,1)';
+  f.texto(40, 34, 'Cómo suena el conjunto', { tam: 19, ancla: 'start', tono: 'soft' });
+  f.nodo('rect', { x: 40, y: 52, width: 230, height: 14, rx: 7, fill: '#2b2b30' });
+  const med = f.nodo('rect', { x: 40, y: 52, width: 230, height: 14, rx: 7, fill: C.green });
+  med.style.transformBox = 'fill-box'; med.style.transformOrigin = 'left'; med.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1), fill .4s';
+  const di = FIG.dice(el);
+  const golpe = c => { c.setAttribute('r', 29); c.setAttribute('fill', modo ? '#3a3340' : '#2f3a52'); timers.push(setTimeout(() => { c.setAttribute('r', 22); c.setAttribute('fill', '#252528'); }, 170)); };
+  function pinta(i) {
+    modo = i; clearInterval(beat); timers.forEach(clearTimeout); timers.length = 0;
+    dir.style.transform = i ? 'translate(-6px, -214px)' : 'none';
+    lin.forEach(l => { l.style.opacity = i ? 0 : 1; });
+    med.style.transform = `scaleX(${i ? .3 : .95})`; med.setAttribute('fill', i ? C.rose : C.green);
+    di(i ? '<b>Baja a tocar.</b> Su violín suena bien, pero ya nadie marca el tiempo: cada sección entra a su ritmo y el conjunto se desordena.' : '<b>Dirige.</b> No toca una sola nota y la orquesta suena junta: marca el tiempo, decide la interpretación y escucha a todos.', i ? 'bad' : 'ok');
+    beat = setInterval(() => mus.forEach(c => { if (modo) timers.push(setTimeout(() => golpe(c), Math.random() * 560)); else golpe(c); }), 720);
+  }
+  FIG.controles(el).opciones(['El director dirige', 'El director baja a tocar'], pinta);
+  pinta(0);
+  return () => { clearInterval(beat); timers.forEach(clearTimeout); };
+};

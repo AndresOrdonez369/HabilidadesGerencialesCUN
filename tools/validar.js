@@ -1,7 +1,7 @@
 // Valida los archivos de clase: node tools/validar.js [n]
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 const KINDS = ['portada', 'analogia', 'idea', 'codigo', 'demo', 'reto', 'antipatron', 'actividad', 'cierre', 'industria', 'mapa'];
-const BLOQUES = ['big', 'p', 'h', 'pie', 'clave', 'ul', 'ol', 'mapa', 'tabla', 'panel', 'fig', 'svg', 'check', 'ruta', 'juegos'];
+const BLOQUES = ['big', 'p', 'h', 'pie', 'clave', 'ul', 'ol', 'mapa', 'tabla', 'panel', 'fig', 'svg', 'check', 'ruta', 'juegos', 'ciclo', 'escala', 'linea', 'versus', 'iceberg'];
 const solo = +process.argv[2] || 0; let fallos = 0;
 const stub = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : stub()), apply: () => stub(), construct: () => stub() });
 for (let n = 1; n <= 8; n++) {
@@ -52,6 +52,11 @@ for (let n = 1; n <= 8; n++) {
       if (b.mapa && b.mapa.length > 4) err(`${w}: mapa de ${b.mapa.length} filas (máx. 4)`);
       if (b.tabla) { b.tabla.rows.forEach(r => { palabras += cuenta(r.join(' ')); }); if (b.tabla.rows.length > 5) err(`${w}: tabla de ${b.tabla.rows.length} filas (máx. 5)`); }
       if (b.panel) walk(b.panel);
+      (b.linea || b.ciclo || []).forEach(x => { palabras += cuenta([x.t, x.sub, x.d].filter(Boolean).join(' ')); });
+      if (b.versus) [b.versus.a, b.versus.b].forEach(l => { palabras += cuenta((l.h || '') + ' ' + l.items.join(' ')); });
+      if (b.iceberg) [b.iceberg.sobre, b.iceberg.bajo].forEach(l => { palabras += cuenta((l.h || '') + ' ' + l.items.join(' ')); });
+      if (b.escala) { const e = b.escala; palabras += cuenta([e.de, e.a, e.yo].filter(Boolean).join(' ')); (e.marcas || []).forEach(m => { palabras += cuenta(m.t + ' ' + (m.d || '')); }); }
+      if ((b.linea || []).length > 5) err(`${w}: línea de ${b.linea.length} etapas (máx. 5)`);
       if (b.fig) { figs.add(b.fig); if (!demos.includes(b.fig)) err(`${w}: figura inexistente ${b.fig}`); }
       if (b.check) { checks++; mc(b.check, w); }
     });

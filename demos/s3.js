@@ -72,3 +72,43 @@ window.DEMOS.sesgos = HG.matriz({
     { t: 'El gerente presenta su plan. Todos tienen dudas, nadie las dice y se aprueba por unanimidad.', ok: 3, why: 'La unanimidad rápida es señal de alarma. Un premortem le da permiso a la duda.' }],
   intro: 'Toca cada sesgo para ver cómo opera. Luego clasifica los cuatro casos.'
 });
+
+/* Acelerar y frenar: generar y evaluar a la vez contra hacerlo por turnos */
+window.DEMOS.pedales = function (el) {
+  const f = FIG.lienzo(el, 900, 400), C = FIG.C, timers = [];
+  const acel = f.caja(30, 60, 250, 86, 'Acelerar', { tam: 28, sub: 'generar ideas' }), fren = f.caja(30, 176, 250, 86, 'Frenar', { tam: 28, sub: 'evaluarlas' });
+  f.texto(30, 312, 'Temperatura de la reunión', { tam: 19, ancla: 'start', tono: 'soft' });
+  f.nodo('rect', { x: 30, y: 332, width: 250, height: 16, rx: 8, fill: '#2b2b30' });
+  const temp = f.nodo('rect', { x: 30, y: 332, width: 250, height: 16, rx: 8, fill: C.amber });
+  temp.style.transformBox = 'fill-box'; temp.style.transformOrigin = 'left'; temp.style.transition = 'transform .5s ease, fill .4s';
+  f.nodo('rect', { x: 330, y: 30, width: 540, height: 330, rx: 14, fill: 'rgba(255,255,255,.02)', stroke: '#3c3c41', 'stroke-width': 1.5, 'stroke-dasharray': '6 6' });
+  const cuenta = f.texto(600, 384, '', { tam: 20, tono: 'soft' });
+  const pos = [...Array(14)].map((_, i) => [372 + (i % 7) * 72, 76 + Math.floor(i / 7) * 118 + (i % 2) * 40]);
+  const ideas = pos.map((p, i) => { const g = f.nodo('g', {}); const r = f.nodo('rect', { x: p[0], y: p[1], width: 58, height: 58, rx: 12, fill: '#252528', stroke: C.slate, 'stroke-width': 2.5 }, g); const t = f.nodo('text', { x: p[0] + 29, y: p[1] + 30, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 20, 'font-weight': 700, fill: C.text }, g); t.textContent = i + 1; g.style.transition = 'opacity .35s ease, transform .35s cubic-bezier(.16,1,.3,1)'; g.style.opacity = 0; return { g, r }; });
+  const di = FIG.dice(el);
+  const T = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const calor = (v, col) => { temp.style.transform = `scaleX(${v})`; temp.setAttribute('fill', col); };
+  function limpia() { timers.forEach(clearTimeout); timers.length = 0; ideas.forEach(x => { x.g.style.opacity = 0; x.g.style.transform = 'translateY(10px)'; x.r.setAttribute('stroke', C.slate); x.r.setAttribute('fill', '#252528'); }); acel.tono('base'); fren.tono('base'); calor(.08, C.amber); cuenta.pon(''); }
+  function correr(i) {
+    limpia();
+    if (i === 0) {
+      acel.tono('on'); fren.tono('bad'); di('Cada idea se critica apenas nace...');
+      let vivas = 0;
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach((k, n) => {
+        T(300 + n * 420, () => { const x = ideas[k]; x.g.style.opacity = 1; x.g.style.transform = 'none'; vivas++; calor(Math.min(1, .15 + n * .12), n > 4 ? C.rose : C.amber); cuenta.pon(`Ideas en la mesa: ${Math.min(vivas, 2)}`); });
+        if (k > 1) T(560 + n * 420, () => { const x = ideas[k]; x.r.setAttribute('stroke', C.rose); x.r.setAttribute('fill', '#3a2424'); x.g.style.opacity = .18; });
+      });
+      T(300 + 8 * 420, () => { cuenta.pon('Ideas en la mesa: 2'); di('<b>Las dos a la vez.</b> Cada idea se critica apenas nace. La reunión se calienta, la gente deja de proponer y quedan dos opciones obvias.', 'bad'); });
+    } else {
+      acel.tono('on'); fren.tono('off'); di('Primero, todos aceleran...');
+      ideas.forEach((x, n) => T(250 + n * 170, () => { x.g.style.opacity = 1; x.g.style.transform = 'none'; calor(.18 + n * .015, C.amber); cuenta.pon(`Ideas en la mesa: ${n + 1}`); }));
+      const bue = [2, 8, 12];
+      T(250 + 14 * 170 + 500, () => { acel.tono('off'); fren.tono('on'); di('Ahora, y solo ahora, todos frenan: se evalúa con criterios escritos.'); });
+      ideas.forEach((x, n) => T(250 + 14 * 170 + 900 + n * 70, () => { if (bue.includes(n)) { x.r.setAttribute('stroke', C.green); x.r.setAttribute('fill', '#20372a'); } else x.g.style.opacity = .22; }));
+      T(250 + 14 * 170 + 900 + 14 * 70 + 200, () => { cuenta.pon('De 14 ideas quedan 3 buenas'); di('<b>Por turnos.</b> Primero catorce ideas sin juzgar; después se evalúan con criterios. Quedan tres opciones buenas, y una no se le había ocurrido al jefe.', 'ok'); calor(.22, C.green); });
+    }
+  }
+  FIG.controles(el).opciones(['Las dos a la vez', 'Por turnos'], correr);
+  correr(0);
+  return () => timers.forEach(clearTimeout);
+};

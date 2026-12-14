@@ -117,8 +117,8 @@ window.CLASE = {
       izq: 60,
       nota: 'Avanza la figura paso a paso. Detente en «Pausa»: es el único punto de la secuencia donde uno puede intervenir. Pregunta cuáles son sus señales físicas de alarma.' },
     { kind: 'codigo', title: 'La pausa: cuatro maneras de ganar tiempo',
-      left: [{ ol: ['<b>Nombra</b> lo que sientes: «estoy molesto».', '<b>Respira</b> lento antes de hablar.', '<b>Pregunta</b> antes de responder: «¿me explicas más?».', '<b>Aplaza</b> lo escrito: borrador, y se envía después.'], pasos: true }],
-      right: [{ panel: [{ p: 'Reprimir es hacer como si no pasara nada.' }, { p: '<b>Pausar es elegir cuándo y cómo respondes.</b>' }], h: 'No es tragarse las cosas', paso: true }],
+      lead: 'Ordenadas de la más rápida a la que más tiempo te da.',
+      full: [{ linea: [{ t: 'Nombra', sub: 'segundos', d: '«Estoy molesto.» Ponerle nombre baja la intensidad.' }, { t: 'Respira', sub: 'segundos', d: 'Lento, antes de decir nada.' }, { t: 'Pregunta', sub: 'minutos', d: '«¿Me explicas más?» Ganas tiempo e información.' }, { t: 'Aplaza', sub: 'horas', d: 'Lo escrito queda en borrador y sale después.' }], pasos: true }, { clave: 'Reprimir es hacer como si no pasara nada. Pausar es elegir cuándo y cómo respondes.', paso: true }],
       nota: 'Pide que cada uno elija una de las cuatro para probar esta semana. La de preguntar es la más útil en reuniones: gana tiempo y además trae información.' },
     { kind: 'industria', title: 'El ánimo del jefe se contagia, y está medido',
       full: [{ juegos: [
