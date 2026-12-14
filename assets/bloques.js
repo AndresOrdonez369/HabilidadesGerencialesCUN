@@ -23,7 +23,43 @@ window.BLOQUES = (function () {
     if (b.linea) return linea(b);
     if (b.versus) return versus(b);
     if (b.iceberg) return iceberg(b);
+    if (b.cita) return cita(b);
+    if (b.dato) return `<div class="datos"${P(b)}>${dato(b.dato, {})}</div>`;
+    if (b.datos) return `<div class="datos"${P(b)}>${b.datos.map(d => dato(d, b)).join('')}</div>`;
+    if (b.barras) return barras(b);
+    if (b.tarjetas) return tarjetas(b);
+    if (b.ilus) return ilus(b);
+    if (b.img) return `<figure class="foto"${P(b)}><img src="${attr(b.img.src)}" alt="${attr(b.img.alt || '')}">${b.img.cred ? `<figcaption>${b.img.cred}</figcaption>` : ''}</figure>`;
     return '';
+  }
+
+  /* frase para pensar: comillas, texto grande y autor */
+  function cita(b) {
+    const c = b.cita;
+    return `<figure class="cita"${P(b)}><svg class="cm" viewBox="0 0 70 70" aria-hidden="true"><path d="M6 44c0-16 8-28 24-34l4 7c-9 4-13 10-14 17h12v24H6zm34 0c0-16 8-28 24-34l4 7c-9 4-13 10-14 17h12v24H40z"/></svg>` +
+      `<blockquote>${c.t}</blockquote><figcaption${c.foto ? ' class="con-foto"' : ''}>${c.foto ? `<img src="${attr(c.foto.src)}" alt="${attr(c.foto.alt || '')}">` : ''}<b>${c.autor}</b>${c.obra ? `<span>${c.obra}</span>` : ''}</figcaption></figure>`;
+  }
+  /* cifra grande: {n: '70 %', t: 'qué significa', src?} */
+  function dato(d, b) {
+    return `<div class="dato"${Q(b)}><span class="dn" data-n="${attr(d.n)}">${d.n}</span><span class="dt">${d.t}</span>${d.src ? `<span class="ds">${d.src}</span>` : ''}</div>`;
+  }
+  /* barras horizontales: {barras: [{t, v, r?, tono?}], max?, src?, et?} */
+  function barras(b) {
+    const L = b.barras, max = b.max || Math.max(...L.map(x => x.v));
+    return `<div class="barras"${P(b)}${b.et ? ` style="--et:${b.et}px"` : ''}>` + L.map((x, i) => { const v = Math.round(x.v / max * 1000) / 10;
+      return `<div class="br ${x.tono || ''}${v > 78 ? ' dentro' : ''}" style="--v:${v};--c2:${i}"${Q(b)}><span class="bt">${x.t}</span><span class="bp"><i class="bf"></i><span class="bv">${x.r || x.v}</span></span></div>`; }).join('') +
+      `${b.src ? `<p class="bsrc">${b.src}</p>` : ''}</div>`;
+  }
+  /* tarjetas que se voltean al tocarlas: {tarjetas: [{t, sub?, d}]} */
+  function tarjetas(b) {
+    const L = b.tarjetas;
+    return `<div class="tarjetas" data-n="${L.length}" style="--n:${L.length}"${P(b)}>` + L.map(x =>
+      `<button type="button" class="tj" aria-pressed="false"><span class="cara"><b>${x.t}</b>${x.sub ? `<i>${x.sub}</i>` : ''}<em>Toca para girar</em></span><span class="dorso"><b>${x.t}</b>${x.d}</span></button>`).join('') + '</div>';
+  }
+  /* ilustración: escena SVG registrada en window.ILUS (demos/sN.js) */
+  function ilus(b) {
+    const svg = (window.ILUS || {})[b.ilus];
+    return `<figure class="ilus2"${P(b)}>${svg || `<p>Ilustración no disponible: ${attr(b.ilus)}</p>`}${b.cap ? `<figcaption>${b.cap}</figcaption>` : ''}</figure>`;
   }
 
   /* aro elíptico: nodos alrededor, arcos con flecha entre ellos y un pulso que da la vuelta */
@@ -98,6 +134,10 @@ window.BLOQUES = (function () {
     if (!sl) return () => {};
     palabras(sl);
     filas(sl);
+    if (s.kind === 'pregunta') sl.insertAdjacentHTML('afterbegin', '<svg class="preg-arte" viewBox="0 0 430 430" aria-hidden="true"><circle class="aro" cx="215" cy="215" r="205"/><circle class="aro2" cx="215" cy="215" r="168"/><circle class="onda" cx="215" cy="215" r="180"/><circle class="onda" cx="215" cy="215" r="180"/><path pathLength="1" d="M150 150c0-38 28-62 66-62s66 24 66 60c0 30-18 44-40 58-18 12-26 22-26 44v8"/><circle class="punto" cx="215" cy="322" r="15"/></svg>');
+    sl.querySelectorAll('.dato:not([data-paso]) .dn').forEach(e => contar(e, 500));
+    sl.querySelectorAll('.tj').forEach(t => t.addEventListener('click', e => { e.stopPropagation(); const v = t.classList.toggle('vuelta'); t.setAttribute('aria-pressed', v); }));
+    sl.querySelectorAll('.ilus2 svg').forEach(v => { v.setAttribute('aria-hidden', 'true'); });
     if (s.kind === 'portada' && ctx.TEM) stops.push(portada(sl, ctx.TEM));
     if (s.kind === 'cierre') casillas(sl);
     const min = /(\d+)\s*minutos/i.exec((s.lead || '').replace(/<[^>]+>/g, ''));
@@ -111,7 +151,7 @@ window.BLOQUES = (function () {
 
   /* la frase grande entra palabra por palabra */
   function palabras(sl) {
-    sl.querySelectorAll('.big').forEach(el => {
+    sl.querySelectorAll('.big, .cita blockquote').forEach(el => {
       let w = 0;
       const walk = n => [...n.childNodes].forEach(c => {
         if (c.nodeType === 3) {
@@ -122,6 +162,17 @@ window.BLOQUES = (function () {
       });
       walk(el);
     });
+  }
+  /* la cifra cuenta desde cero hasta su valor (conserva prefijos, sufijos y decimales) */
+  function contar(el, espera) {
+    const m = /^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/.exec(el.dataset.n || '');
+    if (!m || quieto() || el.closest('.sin-anim')) return;
+    const fin = parseFloat(m[2].replace(',', '.')), dec = (m[2].split(/[.,]/)[1] || '').length, coma = m[2].includes(','), t0 = performance.now() + (espera || 0), dur = 1100;
+    const fmt = v => { const x = v.toFixed(dec); return m[1] + (coma ? x.replace('.', ',') : x) + m[3]; };
+    el.textContent = fmt(0);
+    const paso = t => { if (!el.isConnected) return; const k = Math.min(1, Math.max(0, (t - t0) / dur)); el.textContent = k >= 1 ? el.dataset.n : fmt(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+    setTimeout(() => { if (el.isConnected) el.textContent = el.dataset.n; }, (espera || 0) + dur + 400);
   }
   function filas(sl) { sl.querySelectorAll('tbody').forEach(tb => [...tb.children].forEach((tr, i) => tr.style.setProperty('--r', i))); }
 
@@ -186,10 +237,12 @@ window.BLOQUES = (function () {
 
   /* ---------- al revelar un paso ---------- */
   function alRevelar(el) {
+    if (el.matches('.dato')) { const n = el.querySelector('.dn'); if (n) contar(n, 0); }
+    if (el.matches('.datos')) el.querySelectorAll('.dato:not([data-paso]) .dn').forEach(n => contar(n, 0));
     if (el.matches('.vs-b') && !el.parentElement.classList.contains('par')) { const a = el.parentElement.querySelector(`.vs-a[data-r="${el.dataset.r}"]`); if (a) a.classList.add('vencido'); }
     if (el.matches('.ln-n')) { const l = el.parentElement, ns = [...l.querySelectorAll('.ln-n')], k = ns.filter(x => x.classList.contains('on')).length; l.style.setProperty('--fill', ns.length > 1 ? (k - 1) / (ns.length - 1) : 1); }
     if (el.matches('.cn')) { const c = el.closest('.ciclo'), i = +el.dataset.i, N = +getComputedStyle(c).getPropertyValue('--n'); if (i > 0) c.querySelector(`.arco[data-a="${i - 1}"]`).classList.add('on'); if (i === N - 1) c.querySelector(`.arco[data-a="${N - 1}"]`).classList.add('on'); }
   }
 
-  return { render, transformar, tras, alRevelar, NUEVOS: ['ciclo', 'escala', 'linea', 'versus', 'iceberg'] };
+  return { render, transformar, tras, alRevelar, NUEVOS: ['ciclo', 'escala', 'linea', 'versus', 'iceberg', 'cita', 'dato', 'datos', 'barras', 'tarjetas', 'ilus', 'img'] };
 })();

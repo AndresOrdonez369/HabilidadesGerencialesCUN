@@ -16,11 +16,11 @@
 (function () {
   /* los nombres viejos (cobalt, yellow, coral) se conservan para no romper las figuras; sus valores son la paleta nueva */
   const C = { ink: '#0d0d0e', cobalt: '#2b2b30', yellow: '#e2a54a', coral: '#e0706a', ok: '#66bb87', white: '#eef0f4', soft: '#b9b9bd', grey: '#76767c', paper: '#e4e4e6',
-    amber: '#e2a54a', teal: '#4db5a4', slate: '#86a0dc', rose: '#e0706a', green: '#66bb87', violet: '#a690e2', node: '#19191b', edge: '#3c3c41', text: '#ececec' };
+    amber: '#e2a54a', teal: '#4db5a4', slate: '#86a0dc', rose: '#e0706a', green: '#66bb87', violet: '#a690e2', node: '#1f1b16', edge: '#453d33', text: '#f2ece3' };
   const TONO = {
-    base: { f: '#252528', s: '#4d4d53', t: C.text, p: C.slate }, on: { f: C.amber, s: '#f3c983', t: '#17120a', p: '#f3c983' },
+    base: { f: '#2c2620', s: '#5a5045', t: C.text, p: C.slate }, on: { f: C.amber, s: '#f3c983', t: '#17120a', p: '#f3c983' },
     bad: { f: '#a9473f', s: C.rose, t: '#fff', p: C.rose }, ok: { f: '#2e7653', s: C.green, t: '#fff', p: C.green },
-    off: { f: '#161618', s: '#2c2c31', t: '#77777d', p: '#2c2c31' }, paper: { f: C.paper, s: '#f4f6f9', t: '#14161b', p: '#9aa3b3' }
+    off: { f: '#191612', s: '#332d26', t: '#80766b', p: '#332d26' }, paper: { f: C.paper, s: '#f4f6f9', t: '#14161b', p: '#9aa3b3' }
   };
   const LINEA = { base: 'rgba(205,205,210,.55)', on: C.amber, bad: C.rose, ok: C.green, off: 'rgba(255,255,255,.12)', teal: C.teal, slate: C.slate };
   const NS = 'http://www.w3.org/2000/svg';

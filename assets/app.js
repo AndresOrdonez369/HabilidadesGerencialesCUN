@@ -121,7 +121,7 @@
       const pre = s.antes || { t: 'Calienta', p: 'Lee la analogía de la semana y llega con una pregunta.', h: `clase.html?s=${s.n}`, a: 'Ver la clase' };
       const step = (n, when, t, p, h, a, tono) => `<li><div class="node ${tono}"><div class="nh"><span class="pin"></span>${when}</div><div class="nb"><h3>${t}</h3><p>${p}</p>${h ? `<a href="${h}">${a} ${icon('right')}</a>` : ''}</div></div></li>`;
       $('#semana').innerHTML = `<div class="weekhead"><div><h2>Semana ${s.n}: ${s.titulo}</h2><p class="q">${s.pregunta}</p></div><span class="tag q">${s.fechaTxt}</span></div>
-        <ol class="strip">${step(1, 'Antes de clase', pre.t, pre.p, pre.h, pre.a, '')}${step(2, 'En clase · 105 minutos', 'Slides interactivas', s.slidesTxt || 'El mapa de temas, la analogía, los casos y las figuras que puedes mover tú mismo.', `slides.html?s=${s.n}`, 'Abrir slides', 'amber')}${step(3, 'En clase y el lunes', 'Taller y herramienta', s.tallerTxt || 'El taller sobre tu propio caso y una herramienta para usar el lunes en tu equipo.', `clase.html?s=${s.n}#taller`, 'Ver el taller', 'teal')}${step(4, 'Al cerrar', 'Quiz de la clase', 'Preguntas cortas con explicación. No es nota: es tu termómetro.', `quiz.html?s=${s.n}`, 'Responder el quiz', 'violet')}</ol>`;
+        <ol class="strip">${step(1, 'Antes de clase', pre.t, pre.p, pre.h, pre.a, '')}${step(2, 'En clase · 105 minutos', 'Slides interactivas', s.slidesTxt || 'El mapa de temas, la analogía, los casos y las figuras que puedes mover tú mismo.', `slides.html?s=${s.n}`, 'Abrir slides', 'amber')}${step(3, 'Al cerrar', 'Quiz de la clase', 'Preguntas cortas con explicación. No es nota: es tu termómetro.', `quiz.html?s=${s.n}`, 'Responder el quiz', 'violet')}${step(4, 'Si quieres ir más lejos', 'Taller y herramienta (opcional)', s.tallerTxt || 'Material adicional, fuera de clase: un taller guiado sobre tu propio caso y una herramienta para usar el lunes en tu equipo.', `clase.html?s=${s.n}#taller`, 'Ver el material opcional', 'teal')}</ol>`;
     };
     draw();
     $('#rail').addEventListener('click', e => { const a = e.target.closest('a[data-s]'); if (!a) return; e.preventDefault(); sel = +a.dataset.s; draw(); $('#semana').scrollIntoView({ block: 'nearest' }); });
@@ -137,7 +137,7 @@
     const K = window.CLASE;
     document.title = `Semana ${n}: ${s.titulo} · ${window.CURSO.nombre}`;
     $('#mast').innerHTML = topbar('') + `<div class="wrap pagehead"><h1>${s.titulo}</h1><p class="meta">Semana ${n} de 8 · ${s.fase} · ${s.fechaTxt}${s.movida ? ' (día por confirmar)' : ''}</p><p class="q">${s.pregunta}</p>
-      <div class="acts"><a class="btn go" href="slides.html?s=${n}">${icon('play')} Abrir slides</a><a class="btn alt" href="#taller">${icon('doc')} Taller</a><a class="btn alt" href="quiz.html?s=${n}">${icon('quiz')} Quiz</a></div></div>`;
+      <div class="acts"><a class="btn go" href="slides.html?s=${n}">${icon('play')} Abrir slides</a><a class="btn alt" href="quiz.html?s=${n}">${icon('quiz')} Quiz</a><a class="btn alt" href="#taller">${icon('doc')} Material opcional</a></div></div>`;
     $('#rail').innerHTML = rail(n, x => 'clase.html?s=' + x);
     if (!K) { $('#main').innerHTML = '<p class="note warn">El material de esta semana todavía no está publicado.</p>'; return; }
     const li = a => a.map(x => `<li>${x}</li>`).join('');
@@ -148,10 +148,11 @@
       ${K.conceptos ? `<h2 id="conceptos">Conceptos clave</h2><dl class="conceptos">${K.conceptos.map(c => `<div><dt>${c.t}</dt><dd>${c.d}</dd><dd class="ej"><b>En tu trabajo:</b> ${c.ej}</dd></div>`).join('')}</dl>` : ''}
       ${K.industria ? `<h2 id="industria">En organizaciones reales</h2><ul class="casos">${K.industria.map(c => `<li><b>${c.j}</b><span>${c.t}</span><small>${c.src}</small></li>`).join('')}</ul>` : ''}
       ${K.errores ? `<h2 id="errores">Errores comunes</h2><table class="tbl mitos"><thead><tr><th>Lo que se suele creer</th><th>Lo que pasa en realidad</th></tr></thead><tbody>${K.errores.map(e => `<tr><td>${e.mito}</td><td>${e.real}</td></tr>`).join('')}</tbody></table>` : ''}
-      ${K.taller ? `<h2 id="taller">Taller de la clase: ${K.taller.titulo}</h2><p>${K.taller.desc}</p><ol>${li(K.taller.pasos)}</ol><div class="note key"><p><b>Lo que te llevas.</b> ${K.taller.entregable}</p></div>` : ''}
-      ${K.herramienta ? `<h2 id="herramienta">Herramienta para el lunes: ${K.herramienta.t}</h2><p>${K.herramienta.desc}</p><ol>${li(K.herramienta.pasos)}</ol>` : ''}
       <h2>Para la próxima</h2><ul>${li(K.tarea)}</ul>
       ${K.lecturas ? `<h2>Para profundizar</h2><ul>${li(K.lecturas)}</ul>` : ''}
+      ${K.taller || K.herramienta ? `<section class="opcional" id="taller"><h2>Si quieres ir más lejos (opcional)</h2><p>Esto no se hace en clase ni tiene nota. Es material adicional para quien quiera practicar por su cuenta o con su equipo.</p>
+      ${K.taller ? `<details><summary>Taller guiado: ${K.taller.titulo}</summary><p>${K.taller.desc}</p><ol>${li(K.taller.pasos)}</ol><div class="note key"><p><b>Lo que te llevas.</b> ${K.taller.entregable}</p></div></details>` : ''}
+      ${K.herramienta ? `<details id="herramienta"><summary>Herramienta para el lunes: ${K.herramienta.t}</summary><p>${K.herramienta.desc}</p><ol>${li(K.herramienta.pasos)}</ol></details>` : ''}</section>` : ''}
       <div class="pager">${n > 1 ? `<a class="btn alt" href="clase.html?s=${n - 1}">${icon('left')} Semana ${n - 1}</a>` : '<span></span>'}${n < 8 ? `<a class="btn" href="clase.html?s=${n + 1}">Semana ${n + 1} ${icon('right')}</a>` : ''}</div>
       </div><aside class="side"><h3>Los 105 minutos, uno a uno</h3><ol class="agenda">${K.agenda.map(a => `<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join('')}</ol>${s.entrega ? `<p style="margin:1rem 0 0"><span class="tag ${s.entregaTipo || ''}">${s.entrega}</span></p>` : ''}</aside></div>`;
     if (T && window.FIG && $('#grafo')) window.FIG.grafo($('#grafo'), { nodos: T.nodos.map(x => ({ id: x[0], t: x[1], s: x[2], tipo: x[3], d: x[4] })), cables: T.cables });

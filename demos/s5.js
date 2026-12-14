@@ -64,3 +64,42 @@ window.DEMOS.pits = function (el) {
   correr(0);
   return () => cancelAnimationFrame(raf);
 };
+
+/* Ilustraciones de la clase 5 (bloque {ilus: 'nombre'}) */
+window.ILUS = window.ILUS || {};
+/* Aristóteles: tres amistades. Dos lazos se sueltan, uno aguanta */
+window.ILUS.philia = '<svg viewBox="0 0 800 520">' +
+  '<g class="sube" style="--d:.2s"><circle class="m" cx="230" cy="110" r="30"/><circle class="m" cx="570" cy="110" r="30"/>' +
+  '<path class="m pu" d="M260 110h96M444 110h96"/><path class="m fi" d="M356 110l14-12M444 110l-14 12"/><text class="tm tc" x="400" y="74">por utilidad</text></g>' +
+  '<g class="sube" style="--d:.9s"><circle class="s" cx="230" cy="250" r="30"/><circle class="s" cx="570" cy="250" r="30"/>' +
+  '<path class="s pu" d="M260 250h112M428 250h112"/><path class="s fi" d="M372 250l12-12M428 250l-12 12"/><text class="tm tc" x="400" y="214">por placer</text></g>' +
+  '<circle class="a sa late" cx="230" cy="390" r="34"/><circle class="a sa late" cx="570" cy="390" r="34"/>' +
+  '<path class="a gr traza" pathLength="1" style="--d:1.6s" d="M264 390h272"/>' +
+  '<path class="a traza" pathLength="1" style="--d:2.1s" d="M264 378q136-34 272 0M264 402q136 34 272 0"/>' +
+  '<circle class="a fa late" cx="400" cy="390" r="9"/><text class="ta tc tg" x="400" y="342">por virtud</text>' +
+  '<text class="ta tc" x="400" y="478">solo esta dura</text></svg>';
+/* Wittgenstein: la misma palabra con dos usos, y luego un solo uso a la vista */
+window.ILUS.burbujas = '<svg viewBox="0 0 800 520">' +
+  '<g class="flota"><path class="r traza" pathLength="1" d="M110 50h200a20 20 0 0 1 20 20v70a20 20 0 0 1-20 20H190l-30 30v-30h-50a20 20 0 0 1-20-20V70a20 20 0 0 1 20-20z"/>' +
+  '<text class="tm tc" x="210" y="113">«terminado»</text></g>' +
+  '<g class="flota" style="--d:.6s"><path class="t traza" pathLength="1" style="--d:.5s" d="M490 50h200a20 20 0 0 1 20 20v70a20 20 0 0 1-20 20h-50v30l-30-30H490a20 20 0 0 1-20-20V70a20 20 0 0 1 20-20z"/>' +
+  '<text class="tm tc" x="590" y="113">«terminado»</text></g>' +
+  '<path class="m pu" d="M346 105h34M420 105h34"/><path class="r" d="M388 93l24 24M412 93l-24 24"/>' +
+  '<text class="tm tc" x="200" y="236">ya lo envié</text><text class="tm tc" x="596" y="236">aprobado y entregado</text>' +
+  '<path class="m fi sube" style="--d:1.1s" d="M400 258v36M388 284l12 14 12-14"/>' +
+  '<path class="a gr sa traza" pathLength="1" style="--d:1.5s" d="M220 320h360a20 20 0 0 1 20 20v76a20 20 0 0 1-20 20H220a20 20 0 0 1-20-20v-76a20 20 0 0 1 20-20z"/>' +
+  '<text class="ta tc tg" x="400" y="370">«terminado»</text><text class="tm tc" x="400" y="412">aprobado, entregado, escrito</text>' +
+  '<circle class="r sr late" cx="118" cy="378" r="26"/><circle class="t st late" cx="682" cy="378" r="26"/>' +
+  '<path class="a traza" pathLength="1" style="--d:2.1s" d="M144 378h56M600 378h56"/>' +
+  '<text class="ta tc" x="400" y="490">un solo uso, a la vista de todos</text></svg>';
+/* Kind of Blue: seis músicos, un marco mínimo y un pulso común */
+window.ILUS.sexteto = '<svg viewBox="0 0 800 520">' +
+  '<circle class="a fi pu gira" cx="400" cy="244" r="96"/>' +
+  '<path class="t fi pu traza" pathLength="1" style="--d:1.6s" d="M400 94L530 169L530 319L400 394L270 319L270 169z"/>' +
+  '<path class="a fi traza" pathLength="1" style="--d:.3s" d="M400 188V120M448 216l59-34M448 272l59 34M400 300v68M352 272l-59 34M352 216l-59-34"/>' +
+  '<circle class="a sa late" cx="400" cy="244" r="56"/><text class="ta tc" x="400" y="252">el marco</text>' +
+  '<circle class="t st late" cx="400" cy="94" r="26"/><circle class="t st late" cx="530" cy="169" r="26"/><circle class="t st late" cx="530" cy="319" r="26"/>' +
+  '<circle class="t st late" cx="400" cy="394" r="26"/><circle class="t st late" cx="270" cy="319" r="26"/><circle class="t st late" cx="270" cy="169" r="26"/>' +
+  '<text class="tm tc" x="400" y="50">trompeta</text><text class="tm tc" x="634" y="176">saxo alto</text><text class="tm tc" x="640" y="326">saxo tenor</text>' +
+  '<text class="tm tc" x="400" y="448">contrabajo</text><text class="tm tc" x="176" y="326">batería</text><text class="tm tc" x="184" y="176">piano</text>' +
+  '<path class="a corre" d="M-20 492q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/></svg>';

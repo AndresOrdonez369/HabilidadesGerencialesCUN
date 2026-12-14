@@ -112,3 +112,50 @@ window.DEMOS.pedales = function (el) {
   correr(0);
   return () => timers.forEach(clearTimeout);
 };
+
+/* Ilustraciones de la clase 3 (bloque {ilus: 'nombre'}) */
+window.ILUS = window.ILUS || {};
+/* Stravinsky: la hoja en blanco frente a la hoja con marco */
+window.ILUS.pagina = '<svg viewBox="0 0 800 520">' +
+  '<path class="m" d="M90 70h250v350H90z"/>' +
+  '<path class="m fi pu" d="M130 200q22-16 44 0t44 0M150 300q22-16 44 0t44 0 44 0"/>' +
+  '<path class="s brilla" d="M124 112v34"/>' +
+  '<g class="flota"><text class="tm tg tc" x="215" y="262">¿?</text></g>' +
+  '<text class="tm tc" x="215" y="470">haz lo que quieras</text>' +
+  '<path class="m pu" d="M362 245h76"/><path class="m" d="M426 233l14 12-14 12"/>' +
+  '<path class="gr" d="M460 70h250v350H460z"/>' +
+  '<path class="a sa traza" pathLength="1" style="--d:.4s" d="M492 110h186v170H492z"/>' +
+  '<path class="t traza" pathLength="1" style="--d:1.2s" d="M516 150h138"/>' +
+  '<path class="t traza" pathLength="1" style="--d:1.6s" d="M516 186h138"/>' +
+  '<path class="t traza" pathLength="1" style="--d:2s" d="M516 222h96"/>' +
+  '<circle class="fa late" cx="678" cy="110" r="9"/><circle class="fa late" style="--d:.6s" cx="492" cy="280" r="9"/>' +
+  '<path class="m fi" d="M492 322h186M492 352h186M492 382h120"/>' +
+  '<text class="ta tc" x="585" y="470">solo dentro del marco</text></svg>';
+/* Duncker: la caja de chinches que se vuelve repisa */
+window.ILUS.vela = '<svg viewBox="0 0 800 520">' +
+  '<path class="m fi" d="M50 400h320"/>' +
+  '<path class="s gr" d="M90 336v64h116v-64"/>' +
+  '<circle class="fs" cx="118" cy="330" r="6"/><circle class="fs" cx="148" cy="324" r="6"/><circle class="fs" cx="178" cy="330" r="6"/>' +
+  '<path class="a" d="M246 290h28v110h-28zM260 290v-16"/>' +
+  '<path class="m" d="M302 380h52v20h-52z"/><path class="m fi" d="M314 380v20"/>' +
+  '<text class="tm tc" x="210" y="452">la caja guarda chinches</text>' +
+  '<path class="m pu" d="M392 300h62"/><path class="m" d="M442 288l14 12-14 12"/>' +
+  '<path class="m gr" d="M500 50v390"/><path class="m fi" d="M500 110l-18 18M500 210l-18 18M500 370l-18 18"/>' +
+  '<path class="t st traza" pathLength="1" style="--d:.5s" d="M503 300h124v64H503z"/>' +
+  '<circle class="fa late" cx="520" cy="318" r="7"/><circle class="fa late" style="--d:.5s" cx="520" cy="346" r="7"/>' +
+  '<path class="a sa traza" pathLength="1" style="--d:1.2s" d="M560 190h28v110h-28z"/>' +
+  '<path class="a traza" pathLength="1" style="--d:1.7s" d="M574 190v-16"/>' +
+  '<path class="a sa late" d="M574 172c-16-18-6-34 0-48 6 14 16 30 0 48z"/>' +
+  '<circle class="a fi pu gira" cx="574" cy="150" r="56"/>' +
+  '<text class="ta tc tg" x="610" y="424">la caja es la repisa</text></svg>';
+/* Sol LeWitt: puntos al azar unidos todos entre sí; las rectas se trazan una a una */
+window.ILUS.lewitt = (function () {
+  const P = [[130, 130], [320, 76], [548, 124], [704, 84], [660, 318], [452, 246], [236, 366], [96, 272]];
+  let lineas = '', k = 0;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++, k++)
+    lineas += '<path class="' + (k % 3 === 0 ? 't' : 'a') + ' fi traza" pathLength="1" style="--d:' + (0.3 + k * 0.16).toFixed(2) + 's" d="M' + P[i][0] + ' ' + P[i][1] + 'L' + P[j][0] + ' ' + P[j][1] + '"/>';
+  const puntos = P.map((p, i) => '<circle class="' + (i % 3 === 0 ? 'ft' : 'fa') + (i === 5 ? ' late' : '') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="8"/>').join('');
+  return '<svg viewBox="0 0 800 520"><path class="m" d="M40 36h720v374H40z"/>' + lineas + puntos +
+    '<circle class="a fi pu gira" cx="452" cy="246" r="26"/>' +
+    '<text class="tm tc" x="400" y="466">la instrucción dibuja, no la mano</text></svg>';
+})();

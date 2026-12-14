@@ -1,16 +1,16 @@
 /* Arquitectura de Videojuegos · grafo de nodos de un motor */
 :root {
   color-scheme: dark;
-  --bg: #121213;
-  --bg-2: #0d0d0e;
-  --surface: #19191b;
-  --surface-2: #212123;
-  --surface-3: #2b2b2e;
-  --edge: #323235;
-  --edge-2: #4a4a4f;
-  --text: #ececec;
-  --text-2: #b9b9bd;
-  --text-3: #909095;
+  --bg: #16130f;
+  --bg-2: #100e0b;
+  --surface: #1f1b16;
+  --surface-2: #28231d;
+  --surface-3: #332d25;
+  --edge: #3b342b;
+  --edge-2: #564c40;
+  --text: #f2ece3;
+  --text-2: #cdc3b5;
+  --text-3: #a1968a;
   --amber: #e2a54a;
   --amber-ink: #17120a;
   --amber-soft: rgba(226, 165, 74, .13);
@@ -388,3 +388,11 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .glista .gl li.gl-practica { border-color: rgba(226, 165, 74, .5); }
 .leyenda span { margin-right: 1rem; white-space: nowrap; }
 .leyenda .dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: currentColor; margin-right: .35em; vertical-align: .05em; }
+
+/* material opcional de la clase: taller y herramienta, plegados */
+.opcional { margin-top: 2.4rem; padding: 1.1rem 1.3rem 1.3rem; border: 1px dashed var(--edge-2); border-radius: 12px; background: var(--bg-2); }
+.opcional h2 { margin-top: 0; }
+.opcional details { border-top: 1px solid var(--edge); padding: .7rem 0; }
+.opcional summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+.opcional summary:hover { color: var(--text); }
+.opcional details[open] summary { margin-bottom: .6rem; }

@@ -97,3 +97,35 @@ window.DEMOS.olla = function (el) {
   inicia(0);
   return () => { clearInterval(tic); timers.forEach(clearTimeout); };
 };
+
+/* Ilustraciones de la clase 6 (bloque {ilus: 'nombre'}) */
+window.ILUS = window.ILUS || {};
+/* Heráclito: el arco. La madera tira hacia afuera, la cuerda hacia adentro, y de esa oposición sale el disparo */
+window.ILUS.arco = '<svg viewBox="0 0 800 520">' +
+  '<path class="m fi" d="M92 180Q146 260 92 340"/><path class="m fi pu" d="M92 180V340"/><text class="tm tc" x="104" y="384">sin tensión</text>' +
+  '<circle class="t st late" cx="708" cy="260" r="12"/><circle class="t fi" cx="708" cy="260" r="30"/><circle class="t fi pu gira" cx="708" cy="260" r="50"/>' +
+  '<g class="flota"><path class="a gr traza" pathLength="1" d="M330 70Q520 260 330 450"/>' +
+  '<path class="a gr traza" pathLength="1" style="--d:.5s" d="M421 232Q428 260 421 288"/>' +
+  '<path class="t traza" pathLength="1" style="--d:.9s" d="M330 70L250 260L330 450"/>' +
+  '<path class="traza" pathLength="1" style="--d:1.5s" d="M250 260H612"/>' +
+  '<path class="traza" pathLength="1" style="--d:2s" d="M586 246l26 14-26 14"/>' +
+  '<path class="fi traza" pathLength="1" style="--d:2.2s" d="M250 260l-18-12M268 260l-18-12M250 260l-18 12M268 260l-18 12"/>' +
+  '<path class="a fi pu" d="M352 92l30-24M352 428l30 24"/><path class="t fi pu" d="M276 168l-34-8M276 352l-34 8"/>' +
+  '<circle class="t ft late" cx="250" cy="260" r="6"/></g>' +
+  '<text class="ta" x="450" y="112">la madera</text><text class="tt" x="130" y="132">la cuerda</text>' +
+  '<text class="ta tc tg" x="400" y="500">armonía de tensiones opuestas</text></svg>';
+/* Kintsugi: el cuenco roto se recompone con oro y la grieta queda a la vista */
+window.ILUS.kintsugi = '<svg viewBox="0 0 800 520">' +
+  '<path class="m fi" d="M120 446h560"/>' +
+  '<g class="flota"><path class="t gr" d="M200 200C200 340 300 420 400 420S600 340 600 200"/>' +
+  '<ellipse class="t st" cx="400" cy="200" rx="200" ry="36"/>' +
+  '<path class="t" d="M340 420l10 26h100l10-26"/>' +
+  '<path class="a gr traza" pathLength="1" style="--d:.4s" d="M300 231l30 50-20 44 36 60"/>' +
+  '<path class="a gr traza" pathLength="1" style="--d:1.1s" d="M470 234l-24 46 40 40-30 52 12 28"/>' +
+  '<path class="a traza" pathLength="1" style="--d:1.8s" d="M310 325l-44-10-22 8"/>' +
+  '<path class="a traza" pathLength="1" style="--d:2.2s" d="M486 320l44 12 26-16"/>' +
+  '<path class="a fi traza" pathLength="1" style="--d:2.6s" d="M330 281l52 18 30-14"/>' +
+  '<circle class="a fa late" cx="310" cy="325" r="6"/><circle class="a fa late" cx="486" cy="320" r="6"/><circle class="a fa late" cx="330" cy="281" r="5"/></g>' +
+  '<path class="a fi brilla" d="M650 120v32M634 136h32"/><path class="a fi brilla" style="--d:.8s" d="M150 150v24M138 162h24"/><path class="a fi brilla" style="--d:1.5s" d="M690 300v20M680 310h20"/>' +
+  '<path class="m fi" d="M84 440l34-30 30 20-16 16z"/><path class="m fi" d="M690 444l22-20 26 12-10 10z"/>' +
+  '<text class="ta tc tg" x="400" y="496">la grieta, a la vista y en oro</text></svg>';

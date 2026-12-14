@@ -10,7 +10,7 @@ window.DECK = async function (A) {
   'use strict';
   const { $, param, loadScript, highlight, store, checkHTML, wireCheck, esc } = A;
   const W = 1600, H = 900;
-  const KIND = { portada: 'Inicio', analogia: 'Analogía', idea: 'Idea', codigo: 'Herramienta', demo: 'Explora', reto: 'Predice', antipatron: 'Antipatrón', actividad: 'Actividad', cierre: 'Cierre', industria: 'En organizaciones reales', mapa: 'Mapa' };
+  const KIND = { portada: 'Inicio', analogia: 'Analogía', idea: 'Idea', codigo: 'Herramienta', demo: 'Explora', reto: 'Predice', antipatron: 'Antipatrón', actividad: 'Actividad', cierre: 'Cierre', industria: 'En organizaciones reales', mapa: 'Mapa', pregunta: 'Pregunta', cita: 'Para pensar' };
   const n = +param('s') || 1;
   await loadScript(`data/s${n}.js`);
   await loadScript('demos/comunes.js');
@@ -120,7 +120,7 @@ window.DECK = async function (A) {
     el.classList.add('on');
     if (window.BLOQUES) BLOQUES.alRevelar(el);
     /* en listas y mapas, lo ya visto se atenúa para que lo nuevo mande */
-    if (el.matches('li, .mr, tr, .jg, .vs-a, .vs-b, .ln-n, .cn, .es-m')) [...el.parentElement.children].forEach(x => { if (x !== el && x.classList.contains('on')) x.classList.add('visto'); });
+    if (el.matches('li, .mr, tr, .jg, .vs-a, .vs-b, .ln-n, .cn, .es-m, .br')) [...el.parentElement.children].forEach(x => { if (x !== el && x.classList.contains('on')) x.classList.add('visto'); });
     if (el.dataset.marca !== undefined) {
       const box = el.closest('.dcode'), m = JSON.parse(box.dataset.marcas)[+el.dataset.marca];
       box.classList.add('marcando');
@@ -143,10 +143,14 @@ window.DECK = async function (A) {
   function ajustar() {
     const sl = canvas.querySelector('.slide:not(.sale)'); sl.style.fontSize = '';
     if (document.body.classList.contains('flow')) return;
+    /* se mide con las animaciones quietas: un bloque a medio entrar está desplazado y parece desbordar */
+    sl.classList.add('midiendo'); try { medir(sl); } finally { sl.classList.remove('midiendo'); }
+  }
+  function medir(sl) {
     /* primero se angosta el dibujo de las figuras (hasta 72 %); solo después baja la letra */
     const figs = [...sl.querySelectorAll('.figura > svg')];
     for (let w = 96; w >= 72 && figs.length && desborda(sl); w -= 4) figs.forEach(s => { s.style.width = w + '%'; s.style.marginInline = 'auto'; });
-    for (let f = 28; f >= 20 && (sl.scrollHeight > H + 2 || desborda(sl)); f -= 2) sl.style.fontSize = f + 'px';
+    for (let f = 32; f >= 24 && (sl.scrollHeight > H + 2 || desborda(sl)); f -= 2) sl.style.fontSize = f + 'px';
     /* el código nunca se recorta: si no cabe, baja su letra hasta 14 px */
     sl.querySelectorAll('.dcode').forEach(d => { const pre = d.querySelector('pre'); let cf = parseFloat(d.style.getPropertyValue('--cf')) || 22; while (cf > 14 && (pre.scrollHeight > pre.clientHeight + 2 || pre.scrollWidth > pre.clientWidth + 2)) d.style.setProperty('--cf', (--cf) + 'px'); });
   }
@@ -156,11 +160,12 @@ window.DECK = async function (A) {
     sl.querySelectorAll('pre').forEach(p => { if (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2) out.push('código recortado ' + Math.round(parseFloat(getComputedStyle(p).fontSize)) + 'px'); });
     sl.querySelectorAll('header, .col > *, .full > *').forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > b.bottom - 20 * z || r.right > b.right - 20 * z) out.push('fuera: ' + (e.className || e.tagName)); });
     if (desborda(sl)) out.push('columna desbordada');
-    const fs = parseFloat(sl.style.fontSize); if (fs && fs < 24) out.push('letra ' + fs);
+    const fs = parseFloat(sl.style.fontSize); if (fs && fs < 28) out.push('letra ' + fs);
     sl.querySelectorAll('.dcode').forEach(d => { const cf = parseFloat(d.style.getPropertyValue('--cf')); if (cf < 17) out.push('código ' + cf + 'px'); });
     return out;
   }
-  function desborda(sl) { const b = sl.getBoundingClientRect(), z = b.height / H; return [...sl.querySelectorAll('.col, .full')].some(c => c.scrollHeight > c.clientHeight + 4 || c.getBoundingClientRect().bottom > b.bottom - 30 * z); }
+  function desborda(sl) { const m = !sl.classList.contains('midiendo'); if (m) sl.classList.add('midiendo'); try { return desborda0(sl); } finally { if (m) sl.classList.remove('midiendo'); } }
+  function desborda0(sl) { const b = sl.getBoundingClientRect(), z = b.height / H; return [...sl.querySelectorAll('.col, .full')].some(c => c.scrollHeight > c.clientHeight + 4 || c.getBoundingClientRect().bottom > b.bottom - 30 * z); }
   function escala() {
     const flow = innerWidth < 760;
     document.body.classList.toggle('flow', flow);

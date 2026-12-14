@@ -73,3 +73,29 @@ window.DEMOS.orquesta = function (el) {
   pinta(0);
   return () => { clearInterval(beat); timers.forEach(clearTimeout); };
 };
+
+/* Ilustraciones de la clase 1 (bloque {ilus: 'nombre'}). Clases de trazo: a t s r g v m (color), sa st ss (relleno suave), traza, flota, late, corre. */
+window.ILUS = window.ILUS || {};
+/* Saint-Exupéry: el barco y el anhelo del mar */
+window.ILUS.barco = '<svg viewBox="0 0 800 520">' +
+  '<circle class="a sa late" cx="632" cy="128" r="44"/><circle class="a fi pu gira" cx="632" cy="128" r="74"/>' +
+  '<g class="flota"><path class="gr traza" pathLength="1" d="M236 338h330l-54 70H296z"/>' +
+  '<path class="traza" pathLength="1" style="--d:.7s" d="M400 338V96"/>' +
+  '<path class="a sa traza" pathLength="1" style="--d:1.1s" d="M412 112c70 50 112 112 128 196H412z"/>' +
+  '<path class="t st traza" pathLength="1" style="--d:1.4s" d="M388 150c-50 40-84 92-98 158h98z"/>' +
+  '<path class="a traza" pathLength="1" style="--d:1.8s" d="M400 96l44 14-44 14"/></g>' +
+  '<path class="t corre" d="M-20 430q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/>' +
+  '<path class="s fi corre" d="M-40 468q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/>' +
+  '<path class="m fi" d="M60 300l40-64 38 64zM118 300l30-44 28 44z"/><text class="tm" x="64" y="330">la madera</text><text class="ta" x="596" y="236">el mar</text></svg>';
+/* Los tres canteros: la piedra, el muro y la catedral */
+window.ILUS.catedral = '<svg viewBox="0 0 800 520">' +
+  '<path class="m fi" d="M30 420h740"/>' +
+  '<g class="sube" style="--d:.2s"><path class="gr" d="M56 356h112v64H56z"/><path class="fi" d="M78 372l18 12M120 368l14 18M96 398l22-8"/><text class="tm tc" x="112" y="466">pico piedra</text></g>' +
+  '<path class="m pu" d="M196 388h54"/>' +
+  '<g class="sube" style="--d:.9s"><path class="t" d="M276 300h160v120H276zM276 340h160M276 380h160M330 300v40M384 300v40M303 340v40M357 340v40M411 340v40M330 380v40M384 380v40"/><text class="tm tc" x="356" y="466">me gano la vida</text></g>' +
+  '<path class="m pu" d="M462 388h54"/>' +
+  '<g><path class="a gr traza" pathLength="1" style="--d:1.6s" d="M540 420V190l34-92 34 92v230M676 420V190l34-92 34 92v230"/>' +
+  '<path class="a traza" pathLength="1" style="--d:2.2s" d="M608 420V250l34-56 34 56v170"/>' +
+  '<path class="a sa traza" pathLength="1" style="--d:2.7s" d="M624 420v-58c0-26 36-26 36 0v58"/>' +
+  '<circle class="a sa late" cx="642" cy="286" r="22"/><path class="a fi" d="M642 264v44M620 286h44M574 98V66M710 98V66M564 78h20M700 78h20"/>' +
+  '<path class="a fi" d="M560 250h28M560 300h28M696 250h28M696 300h28"/><text class="ta tc tg" x="642" y="470">construyo una catedral</text></g></svg>';

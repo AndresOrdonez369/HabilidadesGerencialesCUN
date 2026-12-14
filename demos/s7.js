@@ -57,3 +57,45 @@ window.DEMOS.naranja = function (el) {
   pinta(0);
   return () => {};
 };
+
+/* Ilustraciones de la clase 7 (bloque {ilus: 'nombre'}). Clases de trazo: a t s m (color), sa st ss (relleno suave), traza, flota, late, gira, brilla, corre. */
+window.ILUS = window.ILUS || {};
+/* El MAAN: la mesa adentro y la silla que te espera afuera */
+window.ILUS.silla = '<svg viewBox="0 0 800 520">' +
+  '<circle class="a sa late" cx="665" cy="335" r="62"/><circle class="a fi pu gira" cx="665" cy="335" r="84"/>' +
+  '<path class="m fi" d="M40 420h720"/>' +
+  '<path class="s traza" pathLength="1" d="M70 420V110h430v150"/>' +
+  '<path class="s fi traza" pathLength="1" style="--d:.6s" d="M500 260l44 20v140"/>' +
+  '<path class="s fi" d="M285 110v46"/><path class="a sa" d="M255 196q30-46 60 0z"/>' +
+  '<path class="t gr traza" pathLength="1" style="--d:.9s" d="M200 300h170"/><path class="t" d="M222 300v120M348 300v120"/>' +
+  '<rect class="a sa" x="264" y="283" width="42" height="12" rx="2"/>' +
+  '<path class="s" d="M150 236v184M150 332h46v88"/><path class="s" d="M420 236v184M420 332h-46v88"/>' +
+  '<circle class="t st" cx="176" cy="238" r="20"/><path class="t" d="M176 258v72M176 284l44 12"/>' +
+  '<circle class="s ss" cx="394" cy="238" r="20"/><path class="s" d="M394 258v72M394 284l-44 12"/>' +
+  '<path class="a gr traza" pathLength="1" style="--d:1.6s" d="M692 256v164M692 348h-52v72"/>' +
+  '<path class="a corre" d="M250 452h326"/><path class="a" d="M572 440l16 12-16 12"/>' +
+  '<text class="tm tc" x="285" y="498">la mesa</text><text class="ta tc tg" x="665" y="498">tu MAAN</text></svg>';
+/* Comunicar en crisis: el faro no explica el mar, avisa a intervalos fijos */
+window.ILUS.faro = '<svg viewBox="0 0 800 520">' +
+  '<circle class="m fi" cx="120" cy="90" r="3"/><circle class="m fi" cx="214" cy="170" r="2"/><circle class="m fi" cx="664" cy="96" r="3"/><circle class="m fi" cx="724" cy="204" r="2"/><circle class="m fi" cx="596" cy="224" r="2"/>' +
+  '<path class="a brilla" d="M449 118A70 70 0 0 1 449 218M351 118A70 70 0 0 0 351 218"/>' +
+  '<path class="a brilla" style="--d:.5s" d="M485 83A120 120 0 0 1 485 253M315 83A120 120 0 0 0 315 253"/>' +
+  '<path class="a fi brilla" style="--d:1s" d="M520 48A170 170 0 0 1 520 288M280 48A170 170 0 0 0 280 288"/>' +
+  '<path class="s ss" d="M290 432c20-40 60-56 110-56s90 16 110 56z"/>' +
+  '<path class="gr traza" pathLength="1" d="M368 380l14-192h36l14 192z"/>' +
+  '<path class="a traza" pathLength="1" style="--d:.8s" d="M373 318h54M377 258h46"/>' +
+  '<path class="gr" d="M372 188h56"/><rect class="a sa" x="384" y="148" width="32" height="40"/><path class="s" d="M378 148l22-26 22 26z"/>' +
+  '<circle class="fa late" cx="400" cy="168" r="9"/>' +
+  '<g class="flota"><path class="t" d="M606 402h76l-14 22h-48z"/><path class="t" d="M644 402v-46l26 36"/></g>' +
+  '<g class="flota" style="--d:1.5s"><path class="s" d="M112 408h60l-12 18h-36z"/><path class="s" d="M142 408v-36l-20 28"/></g>' +
+  '<path class="t corre" d="M-20 448q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/>' +
+  '<path class="s fi corre" d="M-40 484q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/></svg>';
+/* Agrandar la torta: dos partes y la zona de acuerdo que se ilumina entre ellas */
+window.ILUS.acuerdo = '<svg viewBox="0 0 800 520">' +
+  '<path class="t corre" d="M40 250h100"/><path class="s corre" d="M660 250h100"/><circle class="ft" cx="40" cy="250" r="8"/><circle class="fs" cx="760" cy="250" r="8"/>' +
+  '<path class="a sa late" d="M400 105.8A170 170 0 0 1 400 394.2A170 170 0 0 1 400 105.8z"/>' +
+  '<circle class="t traza" pathLength="1" cx="310" cy="250" r="170"/>' +
+  '<circle class="s traza" pathLength="1" style="--d:.6s" cx="490" cy="250" r="170"/>' +
+  '<path class="a fi brilla" d="M400 78V52M362 88l-12-22M438 88l12-22M400 422v26M362 412l-12 22M438 412l12 22"/>' +
+  '<text class="tt tc tg" x="222" y="260">tú</text><text class="tm tc" x="578" y="258">la otra parte</text>' +
+  '<text class="ta tc" x="400" y="210">precio</text><text class="ta tc" x="400" y="258">+ plazo</text><text class="ta tc" x="400" y="306">+ volumen</text></svg>';
